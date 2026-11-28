@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Inter, 'Liberation Sans', Helvetica, Arial, sans-serif">
+<title>Graphical abstract: Huisman et al. 2022, yeast display profiling of pathogen proteomes for MHC-II binding</title>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<rect width="1600" height="1000" fill="#ffffff"/>
+<rect width="1600" height="104" fill="#1f3a5f"/>
+<text x="30" y="46" font-size="29" font-weight="800" fill="#ffffff" text-anchor="start" >A high-throughput yeast display approach to profile pathogen proteomes for MHC-II binding</text>
+<text x="30" y="78" font-size="16.5" font-weight="400" fill="#c9d6e8" text-anchor="start" >Huisman et al., eLife 2022  |  doi:10.7554/eLife.78589  |  This abstract: SARS-CoV-2 + SARS-CoV library on HLA-DR401</text>
+<rect x="30" y="126" width="310" height="674" rx="14" fill="#f3f6fa" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="58" cy="156" r="15" fill="#1f3a5f"/>
+<text x="58" y="162" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" >1</text>
+<text x="82" y="162" font-size="19" font-weight="700" fill="#1f3a5f" text-anchor="start" >Display system and library</text>
+<circle cx="155" cy="394" r="46" fill="#dbe9f6" stroke="#1f3a5f" stroke-width="2.5"/>
+<text x="155" y="400" font-size="14" font-weight="600" fill="#1f3a5f" text-anchor="middle" >yeast</text>
+<line x1="155" y1="348" x2="155" y2="310" stroke="#1f3a5f" stroke-width="4"/>
+<rect x="113" y="286" width="84" height="26" rx="6" fill="#9db6d3" stroke="#1f3a5f" stroke-width="2"/>
+<rect x="113" y="266" width="14" height="22" rx="5" fill="#9db6d3" stroke="#1f3a5f" stroke-width="2"/>
+<rect x="183" y="266" width="14" height="22" rx="5" fill="#9db6d3" stroke="#1f3a5f" stroke-width="2"/>
+<circle cx="135" cy="276" r="5.2" fill="#d9731a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="145" cy="276" r="5.2" fill="#d9731a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="155" cy="276" r="5.2" fill="#d9731a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="165" cy="276" r="5.2" fill="#d9731a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="175" cy="276" r="5.2" fill="#d9731a" stroke="#ffffff" stroke-width="1"/>
+<path d="M 177 274 C 177 234, 225 234, 225 274 L 225 294 L 197 299" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-dasharray="1 0"/>
+<rect x="214" y="245" width="22" height="14" rx="3" fill="#ffffff" stroke="#16859a" stroke-width="2"/>
+<text x="255" y="258" font-size="13" font-weight="600" fill="#16859a" text-anchor="start" >Myc tag + 3C site</text>
+<text x="255" y="274" font-size="13" font-weight="400" fill="#16859a" text-anchor="start" >in the linker</text>
+<text x="147" y="336" font-size="12.5" font-weight="600" fill="#1f3a5f" text-anchor="end" >HLA-DR (MHC-II)</text>
+<text x="43" y="252" font-size="13" font-weight="600" fill="#d9731a" text-anchor="start" >15-mer peptide</text>
+<line x1="133" y1="257" x2="137" y2="269" stroke="#d9731a" stroke-width="1.5"/>
+<rect x="55" y="456" width="260" height="14" rx="4" fill="#c4ccd8"/>
+<text x="185" y="467" font-size="11" font-weight="600" fill="#374151" text-anchor="middle" >viral protein</text>
+<rect x="61" y="478" width="80" height="7" rx="3" fill="#16859a"/>
+<rect x="70" y="487" width="80" height="7" rx="3" fill="#16859a"/>
+<rect x="79" y="496" width="80" height="7" rx="3" fill="#16859a"/>
+<rect x="88" y="505" width="80" height="7" rx="3" fill="#16859a"/>
+<rect x="97" y="514" width="80" height="7" rx="3" fill="#16859a"/>
+<text x="193" y="496" font-size="13" font-weight="600" fill="#16859a" text-anchor="start" >every 15-mer window,</text>
+<text x="193" y="512" font-size="13" font-weight="600" fill="#16859a" text-anchor="start" >sliding by 1 residue</text>
+<text x="50" y="566.0" font-size="14" font-weight="600" fill="#1f3a5f" text-anchor="start" >Library: SARS-CoV-2 proteome plus</text>
+<text x="50" y="585.3" font-size="14" font-weight="600" fill="#1f3a5f" text-anchor="start" >SARS-CoV spike and nucleocapsid.</text>
+<circle cx="56" cy="621" r="3.6" fill="#16859a"/>
+<text x="68" y="626.0" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >11,040 unique 15-mer peptides;</text>
+<text x="68" y="643.8" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >99% of designed peptides present</text>
+<text x="68" y="661.6" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >in each cloned yeast library</text>
+<circle cx="56" cy="698.5" r="3.6" fill="#16859a"/>
+<text x="68" y="703.5" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >Oligo pool (Twist) cloned into yeast</text>
+<text x="68" y="721.3" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >as a peptide-MHC-II fusion</text>
+<circle cx="56" cy="757.5" r="3.6" fill="#16859a"/>
+<text x="68" y="762.5" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >Alleles in the paper: HLA-DR401</text>
+<text x="68" y="780.3" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >(this abstract), DR402 and DR404</text>
+<line x1="343" y1="463.0" x2="367" y2="463.0" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="370" y="126" width="350" height="674" rx="14" fill="#f3f6fa" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="398" cy="156" r="15" fill="#1f3a5f"/>
+<text x="398" y="162" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" >2</text>
+<text x="422" y="162" font-size="19" font-weight="700" fill="#1f3a5f" text-anchor="start" >Selection and controls</text>
+<text x="390" y="198" font-size="14" font-weight="600" fill="#6b7280" text-anchor="start" >Each round, same chemistry in both arms</text>
+<rect x="390" y="212" width="310" height="64" rx="9" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.6"/>
+<circle cx="410" cy="232" r="10" fill="#1f3a5f"/>
+<text x="410" y="237" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" >1</text>
+<text x="428" y="237" font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="start" >Displace peptide</text>
+<text x="404" y="255" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >competitor peptide + 3C protease,</text>
+<text x="404" y="270" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >then HLA-DM at lower pH</text>
+<line x1="545.0" y1="277" x2="545.0" y2="289" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="390" y="290" width="310" height="64" rx="9" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.6"/>
+<circle cx="410" cy="310" r="10" fill="#1f3a5f"/>
+<text x="410" y="315" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" >2</text>
+<text x="428" y="315" font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="start" >Deplete non-specific binders</text>
+<text x="404" y="333" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >anti-AlexaFluor647 magnetic beads</text>
+<text x="404" y="348" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >(column, 4 °C)</text>
+<line x1="545.0" y1="355" x2="545.0" y2="367" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="390" y="368" width="310" height="64" rx="9" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.6"/>
+<circle cx="410" cy="388" r="10" fill="#1f3a5f"/>
+<text x="410" y="393" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" >3</text>
+<text x="428" y="393" font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="start" >Select peptide-bound MHC</text>
+<text x="404" y="411" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >anti-Myc-AlexaFluor647 + magnetic</text>
+<text x="404" y="426" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >column: Myc+ yeast retained</text>
+<line x1="545.0" y1="434" x2="545.0" y2="454" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<text x="545.0" y="472" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle" font-style="italic" >grow, then repeat</text>
+<rect x="390" y="486" width="310" height="122" rx="9" fill="#ffffff" stroke="#16859a" stroke-width="2.4"/>
+<rect x="390" y="486" width="310" height="26" rx="9" fill="#16859a"/>
+<rect x="390" y="500" width="310" height="12" fill="#16859a"/>
+<text x="400" y="504" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start" >Undoped arm: library alone</text>
+<text x="400" y="532.0" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >Three rounds of selection.</text>
+<text x="400" y="549.4" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >Myc+ share of the pre-selection</text>
+<text x="400" y="566.8" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >population: 29.3% (R1), 65.0% (R2),</text>
+<text x="400" y="584.3" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >74.1% (R3). Library converges fast.</text>
+<rect x="390" y="620" width="310" height="136" rx="9" fill="#ffffff" stroke="#d9731a" stroke-width="2.4"/>
+<rect x="390" y="620" width="310" height="26" rx="9" fill="#d9731a"/>
+<rect x="390" y="634" width="310" height="12" fill="#d9731a"/>
+<text x="400" y="638" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start" >Doped arm: stop-codon null control</text>
+<text x="400" y="666.0" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >Library doped into a 500-fold excess</text>
+<text x="400" y="683.4" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >of null yeast (10 random residues,</text>
+<text x="400" y="700.8" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >3 stop codons: no pMHC displayed).</text>
+<text x="400" y="718.3" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >Initial Myc+ stain 1.6%; true binders</text>
+<text x="400" y="735.7" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" >must out-enrich the null background.</text>
+<line x1="723" y1="463.0" x2="747" y2="463.0" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="750" y="126" width="390" height="674" rx="14" fill="#f3f6fa" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="778" cy="156" r="15" fill="#1f3a5f"/>
+<text x="778" y="162" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" >3</text>
+<text x="802" y="162" font-size="19" font-weight="700" fill="#1f3a5f" text-anchor="start" >Hit-calling rule (HLA-DR401)</text>
+<rect x="770" y="182" width="350" height="52" rx="9" fill="#ffffff" stroke="#16859a" stroke-width="2.2"/>
+<text x="782" y="204" font-size="14.5" text-anchor="start"><tspan font-weight="800" fill="#16859a">hit_u</tspan><tspan font-weight="600" fill="#374151"> (undoped arm)</tspan></text>
+<text x="782" y="224" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >read fraction in Round 2 &gt; read fraction in Round 1</text>
+<rect x="770" y="244" width="350" height="52" rx="9" fill="#ffffff" stroke="#d9731a" stroke-width="2.2"/>
+<text x="782" y="266" font-size="14.5" text-anchor="start"><tspan font-weight="800" fill="#d9731a">hit_d</tspan><tspan font-weight="600" fill="#374151"> (doped arm)</tspan></text>
+<text x="782" y="286" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >at least 10 reads after Round 3</text>
+<text x="945.0" y="330" font-size="22" font-weight="800" fill="#1f3a5f" text-anchor="middle" >hit  =  hit_u  AND  hit_d</text>
+<circle cx="887.0" cy="466" r="98" fill="#16859a" fill-opacity="0.22" stroke="#16859a" stroke-width="2.6"/>
+<circle cx="1003.0" cy="466" r="98" fill="#d9731a" fill-opacity="0.22" stroke="#d9731a" stroke-width="2.6"/>
+<text x="847.0" y="474" font-size="24" font-weight="700" fill="#16859a" text-anchor="middle" >797</text>
+<text x="945.0" y="470" font-size="28" font-weight="800" fill="#1f3a5f" text-anchor="middle" >2,467</text>
+<text x="945.0" y="492" font-size="14" font-weight="700" fill="#1f3a5f" text-anchor="middle" >hits</text>
+<text x="1043.0" y="474" font-size="24" font-weight="700" fill="#d9731a" text-anchor="middle" >1,252</text>
+<text x="851.0" y="494" font-size="12" font-weight="600" fill="#16859a" text-anchor="middle" >undoped</text>
+<text x="851.0" y="508" font-size="12" font-weight="600" fill="#16859a" text-anchor="middle" >only</text>
+<text x="1039.0" y="494" font-size="12" font-weight="600" fill="#d9731a" text-anchor="middle" >doped</text>
+<text x="1039.0" y="508" font-size="12" font-weight="600" fill="#d9731a" text-anchor="middle" >only</text>
+<text x="857.0" y="584" font-size="14" font-weight="700" fill="#16859a" text-anchor="middle" >hit_u: 3,264 peptides</text>
+<text x="1033.0" y="584" font-size="14" font-weight="700" fill="#d9731a" text-anchor="middle" >hit_d: 3,719 peptides</text>
+<rect x="770" y="608" width="350" height="92" rx="12" fill="#1f3a5f"/>
+<text x="945.0" y="650" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle" >2,467 hits</text>
+<text x="945.0" y="680" font-size="14.5" font-weight="600" fill="#c9d6e8" text-anchor="middle" >of 11,040 library peptides on HLA-DR401</text>
+<text x="772" y="726.0" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >1,791 of the 2,467 also lie in a 9-mer enriched in</text>
+<text x="772" y="743.2" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >at least 5 of its 7 overlapping 15-mers (optional filter).</text>
+<text x="772" y="760.5" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" >Venn areas not to scale.</text>
+<line x1="1143" y1="463.0" x2="1167" y2="463.0" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+<rect x="1170" y="126" width="400" height="674" rx="14" fill="#f3f6fa" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="1198" cy="156" r="15" fill="#1f3a5f"/>
+<text x="1198" y="162" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" >4</text>
+<text x="1222" y="162" font-size="19" font-weight="700" fill="#1f3a5f" text-anchor="start" >Binder validation by FP assay</text>
+<text x="1190" y="192" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >Competition fluorescence polarization on native</text>
+<text x="1190" y="209" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >15-mers, HLA-DR401 (Table 2)</text>
+<rect x="1466.999253403393" y="272" width="93.00074659660709" height="156" rx="8" fill="#e5e7eb" fill-opacity="0.7"/>
+<text x="1192" y="280" font-size="12.5" font-weight="600" fill="#16859a" text-anchor="start" >Also predicted by NetMHCIIpan 4.0 (6)</text>
+<line x1="1204" y1="298" x2="1448.999253403393" y2="298" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="1217.9" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1366.8" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1315.9" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1277.9" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1275.6" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1324.5" cy="298" r="6.5" fill="#16859a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1192" y="348" font-size="12.5" font-weight="600" fill="#d9731a" text-anchor="start" >Not predicted by NetMHCIIpan 4.0 (8)</text>
+<line x1="1204" y1="366" x2="1448.999253403393" y2="366" stroke="#d5dde8" stroke-width="1.5"/>
+<circle cx="1425.6" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1280.3" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1324.2" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1432.6" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1262.1" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1279.5" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1215.1" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1347.5" cy="366" r="6.5" fill="#d9731a" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="1513.5" cy="321" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2.2"/>
+<circle cx="1513.5" cy="347" r="7" fill="#ffffff" stroke="#6b7280" stroke-width="2.2"/>
+<text x="1513.4996267016963" y="278" font-size="12.5" font-weight="700" fill="#6b7280" text-anchor="middle" >2 non-</text>
+<text x="1513.4996267016963" y="292" font-size="12.5" font-weight="700" fill="#6b7280" text-anchor="middle" >binders</text>
+<text x="1513.4996267016963" y="372" font-size="13" font-weight="700" fill="#6b7280" text-anchor="middle" >&gt; 50 µM</text>
+<line x1="1204" y1="428" x2="1448.999253403393" y2="428" stroke="#6b7280" stroke-width="2"/>
+<line x1="1204.0" y1="428" x2="1204.0" y2="434" stroke="#6b7280" stroke-width="2"/>
+<text x="1204.0" y="450" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle" >10 nM</text>
+<line x1="1274.0" y1="428" x2="1274.0" y2="434" stroke="#6b7280" stroke-width="2"/>
+<text x="1274.0" y="450" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle" >100 nM</text>
+<line x1="1344.0" y1="428" x2="1344.0" y2="434" stroke="#6b7280" stroke-width="2"/>
+<text x="1344.0" y="450" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle" >1 µM</text>
+<line x1="1414.0" y1="428" x2="1414.0" y2="434" stroke="#6b7280" stroke-width="2"/>
+<text x="1414.0" y="450" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle" >10 µM</text>
+<text x="1326" y="470" font-size="12" font-weight="400" fill="#6b7280" text-anchor="middle" >IC50, fluorescence polarization (log scale)</text>
+<path d="M 1215.0853744466674 398 v 8 H 1432.623041215536 v -8" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1323.8542078311016" y="420" font-size="14" font-weight="800" fill="#1f3a5f" text-anchor="middle" >14.4 nM to 18.5 µM</text>
+<rect x="1190" y="482" width="360" height="92" rx="12" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1204" y="514" font-size="16" text-anchor="start"><tspan font-weight="800" fill="#1f3a5f">14 of 14</tspan><tspan font-weight="600" fill="#1f2937"> tested hits bind HLA-DR401</tspan></text>
+<text x="1204" y="536" font-size="13.5" font-weight="400" fill="#1f2937" text-anchor="start" >IC50 14.4 nM to 18.5 µM; all 14 are in the 2,467 hits</text>
+<text x="1204" y="562" font-size="14" text-anchor="start"><tspan font-weight="800" fill="#6b7280">2 of 2</tspan><tspan font-weight="600" fill="#1f2937"> agreed non-binders: IC50 &gt; 50 µM</tspan></text>
+<text x="1192" y="608.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >Yeast display found 8 binders that NetMHCIIpan 4.0</text>
+<text x="1192" y="626.6" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >did not predict (14 nM to 18 µM), showing the assay</text>
+<text x="1192" y="645.3" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start" >complements computational prediction.</text>
+<text x="1192" y="686.0" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" >Table 2 also lists 3 NetMHCIIpan-predicted peptides</text>
+<text x="1192" y="702.6" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" >that did not enrich, plus an HA control; not shown.</text>
+<rect x="30" y="820" width="1540" height="128" rx="14" fill="#fff7ed" stroke="#d9731a" stroke-width="2"/>
+<text x="52" y="852" font-size="18" font-weight="800" fill="#d9731a" text-anchor="start" >What a hit means</text>
+<text x="52" y="880.0" font-size="15.5" font-weight="400" fill="#1f2937" text-anchor="start" >A hit is a library peptide that was enriched in both selection arms (hit_u AND hit_d). It is a binding candidate from a pooled yeast display</text>
+<text x="52" y="902.0" font-size="15.5" font-weight="400" fill="#1f2937" text-anchor="start" >screen, not a confirmed binder. Binding was confirmed separately by fluorescence polarization for the 14 tested hits listed in Table 2</text>
+<text x="52" y="924.0" font-size="15.5" font-weight="400" fill="#1f2937" text-anchor="start" >(IC50 14.4 nM to 18.5 µM), while 2 agreed non-binders showed IC50 &gt; 50 µM.</text>
+<text x="30" y="975" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" >Numbers are from the paper (main text, Fig. 1-2, Table 2; Supplementary file 1). hit_u / hit_d are shorthand for the paper's undoped and doped enrichment criteria.</text>
+<text x="30" y="991" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" >Figure drawn from the published study, not from a re-analysis. Peptide, MHC and cell shapes are schematic.</text>
+</svg>
