@@ -136,7 +136,7 @@ Supplementary file 1 (sheet 1A = authors' read counts, sheet 1B = their 2,467 HL
   Other alleles, rounds and libraries, the doped (stop-codon null) arm, and register/9-mer core inference are not covered.
 - **Strict background control.** The negative fraction is used as given. If it contains true binders (as the comparison suggests),
   true hits are missed; `log2_pos_vs_unsel` alone is also in the table if you want a looser view.
-- **Many unmerged pairs in round 0.** 28% of round-0 pairs do not merge (vs 5% and 13% in the other two samples). Relaxing the overlap mismatch limit from 10% to 40%
+- **Many unmerged pairs in round 0.** 28% of round-0 pairs do not merge (vs 11% in round 3 positive and 5% in round 3 negative). Relaxing the overlap mismatch limit from 10% to 40%
   rescues almost none of them (checked on 20,000 pairs), so they are not just over-strict filtering; the cause was not investigated further.
 - **Reference-free.** The designed library list is not used for counting, only in the comparison. Reads with a different peptide length
   (for example the doped library's variants) are dropped by the length filter.
