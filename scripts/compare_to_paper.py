@@ -12,6 +12,8 @@ thresholds are the defaults of `displayseq enrich`, fixed before this comparison
 Usage:
     python scripts/compare_to_paper.py work/enrichment.tsv \
         --counts work/SRR18002499.counts.tsv work/SRR18002482.counts.tsv work/SRR18002479.counts.tsv \
+        --extra "unselected-only (R3+ vs R0):work/enrichment_unsel.tsv" \
+        --extra "paper-ratio (R2+ > R1+ & doped R3 >= 10):work/enrichment_paper.tsv" \
         --report results/comparison.md --top-hits results/top_hits.tsv
 """
 
@@ -91,9 +93,11 @@ def spearman(x, y):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("enrichment", help="Enrichment TSV from `displayseq enrich` (peptide level)")
+    parser.add_argument("enrichment", help="Primary enrichment TSV from `displayseq enrich` (peptide level)")
     parser.add_argument("--counts", nargs=3, required=True, metavar=("UNSEL", "POS", "NEG"),
                         help="Our three counts.tsv files, in the order unselected, positive, negative")
+    parser.add_argument("--extra", action="append", default=[], metavar="LABEL:PATH",
+                        help="Additional enrichment TSVs to compare side by side (repeatable)")
     parser.add_argument("--paper-xlsx", default=SUPP_PATH)
     parser.add_argument("--report", default="results/comparison.md")
     parser.add_argument("--top-hits", default="results/top_hits.tsv")
@@ -129,13 +133,13 @@ def main():
             f"{pearson([math.log10(v + 1) for v in x], [math.log10(v + 1) for v in y]):.3f} |")
     lines.append("")
 
-    # 2. Hit overlap
+    # 2. Hit overlap (primary background-subtracted table)
     overlap = our_hit_set & paper_hits
     in_library = [s for s in our_hits if s in library]
     top_n = len(paper_hits)
     top_ours = set(row["sequence"] for row in rows[:top_n])
     lines += [
-        "## 2. Hit overlap", "",
+        "## 2. Hit overlap (`background-subtracted` on R0 / R3+ / R3-)", "",
         f"- Authors' DR401 hit list (sheet 1B): **{len(paper_hits):,}** 15-mers "
         f"({len(paper_hits & library):,} of them are in the designed-library table, sheet 1A).",
         f"- Our hits (`is_hit`): **{len(our_hits):,}** peptides, of which {len(in_library):,} are designed library "
@@ -154,7 +158,9 @@ def main():
     # 3. Why did we miss some of the authors' hits?
     missed = [peptide for peptide in paper_hits if peptide not in our_hit_set]
     reasons = {"not seen in our positive sample (<10 reads)": 0,
-               "enough reads, fold change below 2x over unselected or negative": 0,
+               "enough reads, fold change below 2x over R3- only (pos/R0 >= 2x)": 0,
+               "enough reads, fold change below 2x over both R0 and R3-": 0,
+               "enough reads, fold change below 2x over R0 only (pos/R3- >= 2x)": 0,
                "enough reads and fold change, but not significant (score <= 0)": 0,
                "peptide absent from our data": 0}
     for peptide in missed:
@@ -163,11 +169,16 @@ def main():
             reasons["peptide absent from our data"] += 1
         elif row["count_positive"] < 10:
             reasons["not seen in our positive sample (<10 reads)"] += 1
-        elif row["log2_pos_vs_unsel"] < 1 or row["log2_pos_vs_neg"] < 1:
-            reasons["enough reads, fold change below 2x over unselected or negative"] += 1
+        elif row["log2_pos_vs_unsel"] >= 1 and row["log2_pos_vs_neg"] < 1:
+            reasons["enough reads, fold change below 2x over R3- only (pos/R0 >= 2x)"] += 1
+        elif row["log2_pos_vs_unsel"] < 1 and row["log2_pos_vs_neg"] < 1:
+            reasons["enough reads, fold change below 2x over both R0 and R3-"] += 1
+        elif row["log2_pos_vs_unsel"] < 1 and row["log2_pos_vs_neg"] >= 1:
+            reasons["enough reads, fold change below 2x over R0 only (pos/R3- >= 2x)"] += 1
         else:
             reasons["enough reads and fold change, but not significant (score <= 0)"] += 1
-    lines += ["## 3. Authors' hits that we did not call", "", f"{len(missed):,} authors' hits are not in our hit list:", ""]
+    lines += ["## 3. Authors' hits that `background-subtracted` did not call", "",
+              f"{len(missed):,} authors' hits are not in our hit list:", ""]
     lines += [f"- {count:,}: {reason}" for reason, count in reasons.items()]
     lines.append("")
 
@@ -177,6 +188,27 @@ def main():
               f"{len(ours_only):,} of our hits are not in the authors' list: "
               f"{sum(s in library for s in ours_only):,} are designed library peptides and "
               f"{sum(s not in library for s in ours_only):,} are not in the designed library.", ""]
+
+    # 5. Side-by-side comparison across criteria (all run on our own FASTQ counts)
+    if args.extra:
+        lines += [
+            "## 5. Side-by-side comparison of criteria on our FASTQ counts", "",
+            "| Criterion | Total hits | In designed library | Overlap with paper 1B (2,467) | Precision vs 1B | Recall vs 1B |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        entries = [("background-subtracted (R3+ vs R0 & R3-)", our_hit_set)]
+        for item in args.extra:
+            label, path = item.split(":", 1)
+            extra_hits = {row["sequence"] for row in read_enrichment(path) if row["is_hit"]}
+            entries.append((label, extra_hits))
+        for label, hit_set in entries:
+            ov = len(hit_set & paper_hits)
+            in_lib = len(hit_set & library)
+            lines.append(
+                f"| {label} | {len(hit_set):,} | {in_lib:,} | {ov:,} | "
+                f"{ov / max(1, len(hit_set)):.1%} | {ov / len(paper_hits):.1%} |"
+            )
+        lines.append("")
 
     os.makedirs(os.path.dirname(args.report) or ".", exist_ok=True)
     with open(args.report, "w") as handle:

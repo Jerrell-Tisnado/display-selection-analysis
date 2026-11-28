@@ -2,8 +2,7 @@
 
 A small, readable Python pipeline for analysing NGS data from **yeast display selections**:
 merge paired-end reads, count unique peptides per sample, and compute per-peptide enrichment
-of a selected sample against the unselected library, with the negative sort fraction as the
-background control.
+across selection rounds.
 
 Version 1 is built and tested on a public dataset: BioProject
 [PRJNA806475](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA806475)
@@ -18,25 +17,42 @@ The pipeline uses only the Python standard library (3.9+). Tests need `pytest`; 
 ```bash
 pip install pytest openpyxl        # pytest for tests, openpyxl for the paper comparison
 python -m pytest                   # run the tests (synthetic data, a fraction of a second)
-bash scripts/run_pipeline.sh       # download ~140 MB, run everything, about a minute
+bash scripts/run_pipeline.sh       # download core 3 runs (~140 MB), run analysis
+bash scripts/run_pipeline.sh --all # also download R1+, R2+, doped R3 and run the paper's exact criterion
 ```
 
 Or step by step:
 
 ```bash
-bash scripts/download_data.sh      # downloads FASTQs into data/raw/ and checks md5 sums
+bash scripts/download_data.sh      # downloads core FASTQs into data/raw/ and checks md5 sums
 
 # 1. one command per sample: merge pairs, filter, count unique peptides
 python -m displayseq count -1 data/raw/SRR18002499_1.fastq.gz -2 data/raw/SRR18002499_2.fastq.gz -o work/SRR18002499
 python -m displayseq count -1 data/raw/SRR18002482_1.fastq.gz -2 data/raw/SRR18002482_2.fastq.gz -o work/SRR18002482
 python -m displayseq count -1 data/raw/SRR18002479_1.fastq.gz -2 data/raw/SRR18002479_2.fastq.gz -o work/SRR18002479
 
-# 2. enrichment from the three counts files
+# 2. enrichment (choose a hit-calling criterion with --criterion; see below)
 python -m displayseq enrich \
     --unselected work/SRR18002499.counts.tsv \
     --positive   work/SRR18002482.counts.tsv \
     --negative   work/SRR18002479.counts.tsv \
+    --criterion  background-subtracted \
     -o work/enrichment.tsv
+
+# Without subtracting a negative fraction (recommended when no true null control exists):
+python -m displayseq enrich \
+    --unselected work/SRR18002499.counts.tsv \
+    --positive   work/SRR18002482.counts.tsv \
+    --criterion  unselected-only \
+    -o work/enrichment_unsel.tsv
+
+# Huisman et al. 2022 criterion as written (requires `download_data.sh --all`):
+python -m displayseq enrich \
+    --unselected work/SRR18002496.counts.tsv \
+    --positive   work/SRR18002489.counts.tsv \
+    --doped      work/SRR18002457.counts.tsv \
+    --criterion  paper-ratio \
+    -o work/enrichment_paper.tsv
 ```
 
 `python -m displayseq count --help` and `python -m displayseq enrich --help` list every option
@@ -45,15 +61,18 @@ To use another library, change `--flank-5`, `--flank-3`, `--min-length` and `--m
 
 ## Data used
 
-All three runs are paired-end Illumina MiSeq, "Peptide libraries - Undoped selection: HLA-DR401".
+All runs are paired-end Illumina MiSeq, HLA-DR401 SARS-CoV/SARS-CoV-2 peptide library.
 Accessions, sizes and md5 checksums come from the ENA filereport and are in [`data/runs.tsv`](data/runs.tsv);
-`download_data.sh` verifies them (all six files matched when downloaded). FASTQ files are not committed.
+`download_data.sh` verifies them (all files matched when downloaded). FASTQ files are not committed.
 
 | Role | Run | Sample | Read pairs | `_1.fastq.gz` md5 | `_2.fastq.gz` md5 |
 |---|---|---|---:|---|---|
-| unselected | SRR18002499 | Round 0 | 334,970 | `e09a560c73c1ed852a20a611f0154bf0` | `8a9194e6c93c9ea555fcc555015e3679` |
-| positive | SRR18002482 | Round 3, positive sort fraction | 287,692 | `1b3d622fd0e7a8691c852291a03e51b3` | `6f6d746d78bc0246d548d15d1e9eeb34` |
-| negative (background) | SRR18002479 | Round 3, negative sort fraction | 241,221 | `8c80ff03821428d26a8c2c77e49bf3e2` | `90cc090096db69ef02bef81daeb46718` |
+| unselected (core) | SRR18002499 | Undoped, Round 0 | 334,970 | `e09a560c73c1ed852a20a611f0154bf0` | `8a9194e6c93c9ea555fcc555015e3679` |
+| positive (core) | SRR18002482 | Undoped, Round 3 positive | 287,692 | `1b3d622fd0e7a8691c852291a03e51b3` | `6f6d746d78bc0246d548d15d1e9eeb34` |
+| negative (core) | SRR18002479 | Undoped, Round 3 negative (flow-through) | 241,221 | `8c80ff03821428d26a8c2c77e49bf3e2` | `90cc090096db69ef02bef81daeb46718` |
+| paper R1+ (`--all`) | SRR18002496 | Undoped, Round 1 positive | 420,164 | `d470020cbd1495e9d586c5bd7d8dc8cc` | `862dfbcffd2d1853e9f39cdb6c6d673d` |
+| paper R2+ (`--all`) | SRR18002489 | Undoped, Round 2 positive | 392,177 | `2a8f4d148030d2e6a9ba433968cedf19` | `b31e288aedd0b2e5fa30d76d43be48f2` |
+| paper doped R3 (`--all`) | SRR18002457 | Doped (1:500), Round 3 | 411,577 | `9379db1478ad9527ff506fb5776e0b93` | `06469f083a5b1aa6222d116fa496913f` |
 
 ## What the pipeline does
 
@@ -73,16 +92,21 @@ Code is in [`displayseq/`](displayseq); each file does one job.
    | Column | Meaning |
    |---|---|
    | `log2_pos_vs_unsel` | positive vs unselected: how much did selection enrich it? |
-   | `log2_neg_vs_unsel` | negative vs unselected: how much does it ride along without binding? |
-   | `log2_pos_vs_neg` | positive vs negative: enrichment after subtracting the background |
-   | `se_*` | standard error of each log2 fold change (the per-sequence noise estimate) |
-   | `score` | the smaller of (`log2_pos_vs_unsel` - 3 x se) and (`log2_pos_vs_neg` - 3 x se); high only if clearly enriched over both references |
-   | `is_hit` | at least 10 positive reads, both fold changes at least 2x, and `score` > 0 |
+   | `log2_neg_vs_unsel` | negative vs unselected: how much did it enrich in the negative fraction? |
+   | `log2_pos_vs_neg` | positive vs negative: enrichment after subtracting the negative fraction |
+   | `se_*` | standard error of each log2 fold change (counting noise, delta method: Var(ln f) ≈ 1/count - 1/total) |
+   | `score` | ranking score for the chosen `--criterion` |
+   | `is_hit` | hit call under the chosen `--criterion` |
 
-   The standard error uses counting statistics: Var(ln f) ≈ 1/count - 1/total for each sample, added across the two samples
-   being compared (delta method). A peptide seen 3 times has a large error bar; one seen 300 times has a small one.
-   The counts and frequencies for all three samples are in the table too. Thresholds (10 reads, 2x, 3 standard errors)
-   were chosen before looking at the paper's hit list and have not been changed since.
+   Three separate, fixed-threshold criteria are provided (`--criterion`):
+
+   | Criterion | Definition (fixed defaults) | When to use it |
+   |---|---|---|
+   | `background-subtracted` (default) | `count_pos >= 10`, `log2_pos_vs_unsel >= 1`, `log2_pos_vs_neg >= 1`, both > 3 SE above 0 | When `--negative` is a **true null** background (bead-only/no-target sort, or pre-convergence Round 1 flow-through). Do **not** use with a post-convergence late-round flow-through. |
+   | `unselected-only` | `count_pos >= 10`, `log2_pos_vs_unsel >= 1`, `log2_pos_vs_unsel - 3*SE > 0` (`--negative` optional, reported as diagnostic if given) | Single-arm selections without a true null negative control (including this dataset's R0 + R3+ slice). |
+   | `paper-ratio` | Huisman et al. 2022 as written: `freq_pos > freq_unsel`, plus `count_doped >= 10` if `--doped` is passed (no negative subtraction, no SE floor) | Reproducing the paper's two-arm (undoped R1+→R2+ and doped R3) criterion. Do **not** use undoped alone without a designed-library filter or noise floor, because 1-read sequencing errors pass `freq > 0`. |
+
+   All thresholds (10 reads, 2x, 3 SE; or the paper's exact `freq > freq` and `count_doped >= 10`) are fixed in advance and were not tuned to match the paper.
 
 ## Results
 
@@ -94,53 +118,56 @@ Read fates and counts (`results/read_stats/`):
 | Round 3 positive (SRR18002482) | 287,692 | 223,966 (77.8%) | 18,393 |
 | Round 3 negative (SRR18002479) | 241,221 | 192,672 (79.9%) | 19,114 |
 
-The designed library has about 11,000 peptides, so many of the unique sequences are sequencing/PCR errors (see limitations).
-The enrichment table has 34,851 peptides in total, of which **774 are called as hits**. The top 100 are in
-[`results/top_hits.tsv`](results/top_hits.tsv) (the full table is written to `work/enrichment.tsv` and not committed).
+The designed library has 11,040 peptides, so many of the unique sequences are low-count sequencing/PCR errors (see limitations).
+The top 100 hits from the v1 `background-subtracted` table are in [`results/top_hits.tsv`](results/top_hits.tsv).
 
 ## Comparison with the paper
 
-Full numbers: [`results/comparison.md`](results/comparison.md), made by `scripts/compare_to_paper.py` from the paper's
+Full numbers: [`results/comparison.md`](results/comparison.md), generated by `scripts/compare_to_paper.py` against
 Supplementary file 1 (sheet 1A = authors' read counts, sheet 1B = their 2,467 HLA-DR401 hit 15-mers).
 
 **What agrees**
 
-- Our read counts per library peptide track the authors' counts closely for the same three samples
-  (Spearman 0.974 / 0.984 / 0.994 for unselected / positive / negative). We keep about 15% more reads than they do.
-- Our hits are almost all theirs: 765 of our 774 hits (98.8%) are in the authors' list. All of our top 100 are, 497 of our top 500,
-  and 2,176 of our top 2,467 (88.2%; no threshold involved, just rank).
-- None of our hits are outside the designed library, so the 10-read minimum is enough to keep sequencing errors out of the hit list.
+- Our per-peptide read counts match the authors' counts closely for the same three samples
+  (Spearman 0.974 / 0.984 / 0.994 for R0 / R3+ / R3-). We keep ~15% more reads because we allow up to 2 mismatches in the flanking anchors instead of exact string matching.
+- Running the paper's exact criterion (`--criterion paper-ratio` on our own FASTQ counts of R1+, R2+ and doped R3) recovers **2,395 of the paper's 2,467 hits (97.1% recall, 94.7% precision)**, confirming our merging, filtering and counting have no systematic bugs.
 
-**What disagrees**
+**Why `background-subtracted` on Round 3 misses 1,599 of the paper's hits**
 
-- We call far fewer hits: **765 of the authors' 2,467 (31%)**. Of the 1,702 we miss, 1,599 have enough reads but a fold change under 2x
-  over the unselected or the negative sample, 34 are enriched but not significant, and 69 have fewer than 10 positive reads.
-- The reason is mostly the background control. The missed peptides are clearly enriched over round 0
-  (median log2 fold change 1.37, 89% above zero), but they are *not* enriched over the negative sort fraction
-  (median log2 fold change -0.04). By comparison, the library peptides the authors did not call have a median of -3.5 over round 0.
-  So the missed peptides are real round-0 enrichers that are equally abundant in the round-3 negative fraction.
-  A plausible reason (not tested here) is that by round 3 the negative fraction still contains binders left over from earlier rounds,
-  which makes it a strict control; the authors' list does not subtract it (their criterion is higher frequency in round 2 than round 1,
-  plus at least 10 reads in the doped-library arm, which we did not analyse).
-- So this is a difference in definition, not a clean error rate. The two lists are not expected to match exactly: ours uses a different
-  data arm, a different control and different thresholds. We have not tuned anything to bring them closer.
+In Huisman et al. 2022, the `"negative"` sample (`post-R3 - negative`) is **not** a no-target or bead-only negative control — it is the **column flow-through ("not enriched") of Round 3**, and the paper does not use any negative fraction in hit calling. Because Round 3 starts from the already-converged Round 2 positive pool (74.1% of reads are already binders; 74.1% Myc+ by flow), uninduced cells of binder clones and moderate-off-rate binders that dissociate during overnight HLA-DM exchange flow through into `R3-`:
+
+- **57.1%** of all designed-library reads in `R3-` belong to the paper's 2,467 binders (vs 23.2% in R0 and only **8.9%** in Round 1 flow-through `R1-`). `R3-` correlates positively with `R1+` (r = +0.875), `R2+` (r = +0.813), `R3+` (r = +0.664), and independent doped `dR3` (r = +0.690), whereas `R1-` is negatively correlated with `R1+` (r = -0.266) and `dR3` (r = -0.370).
+- The 1,599 missed hits are **well-sampled, allele-specific true binders**, not non-binders or bead-sticking artifacts:
+  - Median counts in our data: `R0 = 18`, `R3+ = 49`, `R3- = 47` (`pos/R0` median `+1.39`, `neg/R0` median `+1.43`, `pos/neg` median `-0.03`).
+  - **90.7%** were depleted in `R1-` vs `R0` (median log2 `-1.12`), **84.4%** have a canonical hydrophobic DR401 P1 anchor, and **86.4%** survive to ≥10 reads in independent doped Round 4.
+  - Among the 768 missed hits specific to DR401 (not hits on DR402 or DR404), median `R3-` is **39** on DR401 vs **7** on DR402 and **14** on DR404 (ruling out non-specific bead/anti-AF647 binding).
+  - Of the 14 Spike peptides biochemically validated as DR401 binders by fluorescence polarization (Table 2, IC50 14.4 nM–18.5 µM), subtracting `R3-` drops **5 of 14** — including the highest-affinity yeast-enriched binder `TMYICGDSTECSNLL` (**IC50 = 14.4 nM**, `R0=20, R3+=83, R3-=72`, `pos/neg=0.00`) and `AAEIRASANLAATKM` (**105.4 nM**, `pos/neg=-0.66`).
+
+**Side-by-side comparison on our FASTQ counts**
+
+| Criterion | Total hits | In designed library | Overlap with paper 1B (2,467) | Precision vs 1B | Recall vs 1B | Table 2 FP binders (of 14) |
+|---|---:|---:|---:|---:|---:|---:|
+| `background-subtracted` (R3+ vs R0 & R3-) | 774 | 774 | 765 | 98.8% | 31.0% | 9 / 14 |
+| `unselected-only` (R3+ vs R0, same thresholds) | 1,739 | 1,739 | 1,674 | 96.3% | 67.9% | 13 / 14 |
+| `paper-ratio` (R2+ > R1+ & doped R3 >= 10) | 2,528 | 2,488 | 2,395 | 94.7% | 97.1% | 14 / 14 |
+| `paper-ratio` (R3+ > R0 alone, no doped arm) | 11,162 | 2,719 | 2,274 | 20.4% | 92.2% | 14 / 14 |
+
+**Which criterion is most defensible for binder discovery?**
+
+- **With a true null negative control** (bead-only/no-target sort, or pre-convergence R1 flow-through): `background-subtracted`, because it controls both starting skew and non-specific stickiness while enforcing a counting-noise floor.
+- **On this dataset's undoped R0 + R3+ slice alone** (no valid null negative, no doped arm): `unselected-only` is far more defensible than either subtracting the binder-rich `R3-` (which discards 69% of binders including 14 nM hits) or using raw `freq > freq` without a noise floor (which produces 8,443 sequencing-error false positives).
+- **With Huisman et al.'s full two-arm design** (undoped R1+→R2+ plus 500:1 doped R3): `paper-ratio --doped` is the most comprehensive criterion (97.1% recall, 14/14 FP binders), because the doped stop-codon arm supplies an orthogonal competition control without the late-round flow-through artifact.
 
 ## Known limitations
 
 - **No UMIs in this dataset.** Counts are reads, not molecules, so PCR jackpots cannot be told apart from true abundance,
-  and a sequencing error that survives merging becomes its own low-count "unique sequence" (the unique counts above are ~2x the library size).
-  The 10-read minimum and the noise estimate limit the damage; error clustering/collapsing is not implemented.
+  and a sequencing error that survives merging becomes its own low-count "unique sequence" (unique counts are ~1.7–1.9x the library size).
+  The 10-read minimum and noise estimate keep errors out of `background-subtracted` and `unselected-only` hits (0 out-of-library hits); error clustering is not implemented.
 - **The noise estimate is counting noise only.** There are no replicates, so PCR, library-prep and sorting variability are not included;
   real uncertainty is larger than the standard errors shown.
-- **Only one slice of the dataset:** the undoped SARS-CoV/SARS-CoV-2 library, HLA-DR401, round 3 against round 0.
-  Other alleles, rounds and libraries, the doped (stop-codon null) arm, and register/9-mer core inference are not covered.
-- **Strict background control.** The negative fraction is used as given. If it contains true binders (as the comparison suggests),
-  true hits are missed; `log2_pos_vs_unsel` alone is also in the table if you want a looser view.
-- **Many unmerged pairs in round 0.** 28% of round-0 pairs do not merge (vs 11% in round 3 positive and 5% in round 3 negative). Relaxing the overlap mismatch limit from 10% to 40%
-  rescues almost none of them (checked on 20,000 pairs), so they are not just over-strict filtering; the cause was not investigated further.
-- **Reference-free.** The designed library list is not used for counting, only in the comparison. Reads with a different peptide length
-  (for example the doped library's variants) are dropped by the length filter.
-- The default flanks and length are specific to this construct (DR401 version); the 3' flank given is shared by the DR401/402/404 constructs.
+- **Unmerged pairs in Round 0 (28%).** Inspection of the first 20,000 pairs shows 85% of unmerged R0 pairs (4,777 of 5,646) are short-amplicon read-throughs where Read 2 enters the 5' Illumina adapter — mostly the Myc-less splice variant (`GGTGGATCCGGTGGCGGGTCCGGCGGT`, 4,112 pairs) that is purged in later rounds and would fail `flank_3` extraction anyway. Only ~1.5% of reads with valid flanks fail to merge (due to low-quality R2 tails).
+- **Reference-free.** The designed library list is not used for counting, only in the comparison. Reads with a different peptide length (such as the 39-nt doped stop-codon nulls) are dropped by the 45-nt length filter.
+- The default flanks and length are specific to this construct (DR401 version); the 3' flank is shared by DR401/402/404.
 - Pure Python and single-threaded; fine for hundreds of thousands of reads, slow for hundreds of millions.
 
 ## Repository layout

@@ -1,7 +1,11 @@
 # BioProject PRJNA806475 (Huisman et al., eLife 2022, DOI 10.7554/eLife.78589)
-# Library: SARS-CoV / SARS-CoV-2 15-mer peptide library, undoped selection, HLA-DR401.
+# Library: SARS-CoV / SARS-CoV-2 15-mer peptide library, HLA-DR401.
 # Source: ENA Portal API filereport (md5 and byte sizes as published by ENA); local md5sum verified after download.
+# Core v1 runs (undoped R0, R3 positive, R3 negative) + optional runs used to reproduce the paper's criterion as written.
 role	run	round	read_pairs	fastq_1_md5	fastq_2_md5	fastq_1_bytes	fastq_2_bytes
 unselected	SRR18002499	R0	334970	e09a560c73c1ed852a20a611f0154bf0	8a9194e6c93c9ea555fcc555015e3679	28343460	29931948
 positive	SRR18002482	R3 positive	287692	1b3d622fd0e7a8691c852291a03e51b3	6f6d746d78bc0246d548d15d1e9eeb34	22835340	24256870
 negative	SRR18002479	R3 negative	241221	8c80ff03821428d26a8c2c77e49bf3e2	90cc090096db69ef02bef81daeb46718	18539376	19419425
+paper_r1_pos	SRR18002496	R1 positive (undoped)	420164	d470020cbd1495e9d586c5bd7d8dc8cc	862dfbcffd2d1853e9f39cdb6c6d673d	33823918	34590088
+paper_r2_pos	SRR18002489	R2 positive (undoped)	392177	2a8f4d148030d2e6a9ba433968cedf19	b31e288aedd0b2e5fa30d76d43be48f2	31786340	33242154
+paper_doped_r3	SRR18002457	R3 (doped 1:500)	411577	9379db1478ad9527ff506fb5776e0b93	06469f083a5b1aa6222d116fa496913f	33117627	34543161
