@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="2549" viewBox="0 0 2600 2549">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<rect width="2600" height="2549" fill="#FFFFFF"/>
+<text x="65" y="80" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="46" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="65" dy="0">How we reproduced Huisman et al. (eLife 2022): from choosing the data to checking the hits</tspan></text>
+<text x="65" y="125" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="65" dy="0">Yeast-display selection of 15-aa SARS-CoV / SARS-CoV-2 peptides on HLA-DR401  |  BioProject PRJNA806475  |  repo: Jerrell-Tisnado/display-selection-analysis  |  read left to right, row by row</tspan></text>
+<rect x="37" y="217" width="2526" height="437" rx="22" fill="#F3F4F6"/>
+<text x="65" y="253" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#374151" text-anchor="start"><tspan x="65" dy="0">A.  Choose the data and learn the method  (non-coding)</tspan></text>
+<rect x="37" y="705" width="2526" height="463" rx="22" fill="#EAF2FF"/>
+<text x="65" y="741" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1D4ED8" text-anchor="start"><tspan x="65" dy="0">B.  Build the pipeline and make a first attempt  (coding, each step has tests on synthetic reads)</tspan></text>
+<rect x="37" y="1219" width="2526" height="510" rx="22" fill="#FDECEC"/>
+<text x="65" y="1255" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="65" dy="0">C.  Check against the paper, hit a problem, and diagnose it  (the detour)</tspan></text>
+<rect x="37" y="1780" width="2526" height="665" rx="22" fill="#E8F6EC"/>
+<text x="65" y="1816" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="65" dy="0">D.  Fix by comparing hit rules, then wrap up</tspan></text>
+<g id="step-01">
+<rect x="65" y="275" width="370" height="353" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="101" cy="311" r="19" fill="#D97706"/>
+<text x="101" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">1</tspan></text>
+<text x="131" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Survey candidate</tspan><tspan x="131" dy="30">datasets</tspan></text>
+<text x="83" y="381" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">Find a public selection</tspan><tspan x="83" dy="26">experiment with raw paired</tspan><tspan x="83" dy="26">reads, an unselected input and a</tspan><tspan x="83" dy="26">published answer to check</tspan><tspan x="83" dy="26">against.</tspan></text>
+<text x="83" y="515" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">5 candidates ranked, 2 more</tspan><tspan x="83" dy="21">checked and set aside</tspan><tspan x="83" dy="21">docs/display-dataset-candidates.md</tspan><tspan x="83" dy="21">(Project Agent Store)</tspan></text>
+</g>
+<g id="step-02">
+<rect x="485" y="275" width="370" height="353" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="521" cy="311" r="19" fill="#D97706"/>
+<text x="521" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="521" dy="0">2</tspan></text>
+<text x="551" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="551" dy="0">Choose PRJNA806475</tspan></text>
+<text x="503" y="361" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="503" dy="0">Ranked #1: paired-end reads,</tspan><tspan x="503" dy="26">unselected Round 0, positive and</tspan><tspan x="503" dy="26">negative fractions, a doped null</tspan><tspan x="503" dy="26">arm, plus the authors' hit list,</tspan><tspan x="503" dy="26">supplement and binding data.</tspan></text>
+<text x="503" y="495" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="503" dy="0">50 runs, 19.62M read pairs, 3.10</tspan><tspan x="503" dy="21">GB</tspan></text>
+</g>
+<g id="step-03">
+<rect x="905" y="275" width="370" height="353" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="941" cy="311" r="19" fill="#D97706"/>
+<text x="941" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">3</tspan></text>
+<text x="971" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Read the paper and</tspan><tspan x="971" dy="30">supplement</tspan></text>
+<text x="923" y="381" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Learn the library (11,040</tspan><tspan x="923" dy="26">15-mers), the selection rounds,</tspan><tspan x="923" dy="26">and what the authors call a</tspan><tspan x="923" dy="26">binder.</tspan></text>
+<text x="923" y="493" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="923" dy="0">Authors' DR401 hit list:</tspan><tspan x="923" dy="26">2,467 15-mers</tspan></text>
+<text x="923" y="547" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">eLife 10.7554/eLife.78589</tspan><tspan x="923" dy="21">Supplementary file 1 (sheets 1A,</tspan><tspan x="923" dy="21">1B)</tspan></text>
+</g>
+<g id="step-04">
+<rect x="1325" y="275" width="370" height="353" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="1361" cy="311" r="19" fill="#D97706"/>
+<text x="1361" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1361" dy="0">4</tspan></text>
+<text x="1391" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1391" dy="0">Pick 3 runs for a</tspan><tspan x="1391" dy="30">first attempt</tspan></text>
+<text x="1343" y="381" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1343" dy="0">Round 0 (unselected), Round 3</tspan><tspan x="1343" dy="26">positive and Round 3 negative:</tspan><tspan x="1343" dy="26">enough to compute enrichment and</tspan><tspan x="1343" dy="26">subtract a background.</tspan></text>
+<text x="1343" y="489" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1343" dy="0">SRR18002499 (R0)</tspan><tspan x="1343" dy="21">SRR18002482 (R3+)</tspan><tspan x="1343" dy="21">SRR18002479 (R3-)</tspan></text>
+</g>
+<g id="step-05">
+<rect x="1745" y="275" width="370" height="353" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="1781" cy="311" r="19" fill="#D97706"/>
+<text x="1781" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1781" dy="0">5</tspan></text>
+<text x="1811" y="319" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1811" dy="0">Download reads and</tspan><tspan x="1811" dy="30">check md5</tspan></text>
+<text x="1763" y="381" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1763" dy="0">Make sure every file is complete</tspan><tspan x="1763" dy="26">and identical to the ENA copy</tspan><tspan x="1763" dy="26">before trusting any result.</tspan></text>
+<text x="1763" y="467" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="1763" dy="0">All md5 sums matched (12</tspan><tspan x="1763" dy="26">files by the end)</tspan></text>
+<text x="1763" y="521" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1763" dy="0">scripts/download_data.sh</tspan><tspan x="1763" dy="21">data/runs.tsv</tspan><tspan x="1763" dy="21">commit 3a29bca</tspan></text>
+</g>
+<g id="legend">
+<text x="65" y="192" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="65" dy="0">Legend:</tspan></text>
+<rect x="185" y="168" width="50" height="36" rx="8" fill="#DCEBFF" stroke="#2563EB" stroke-width="3"/>
+<text x="249" y="193" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937">Coding step: <tspan font-weight="normal" font-size="21" fill="#4B5563">we wrote or ran code</tspan></text>
+<rect x="684" y="168" width="50" height="36" rx="8" fill="#FFF1CC" stroke="#D97706" stroke-width="3"/>
+<text x="748" y="193" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937">Non-coding step: <tspan font-weight="normal" font-size="21" fill="#4B5563">reading, deciding, downloading, checking</tspan></text>
+<rect x="1446" y="168" width="50" height="36" rx="8" fill="#EDE3FF" stroke="#7C3AED" stroke-width="3"/>
+<text x="1510" y="193" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937">Decision point: <tspan font-weight="normal" font-size="21" fill="#4B5563">the question the detour answers</tspan></text>
+<path d="M2100,186 L2146,186" stroke="#374151" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="2162" y="193" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="2162" dy="0">order of steps</tspan></text>
+</g>
+<g id="reading-tips">
+<rect x="2165" y="275" width="370" height="353" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="2183" y="313" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2183" dy="0">How to read this chart</tspan></text>
+<text x="2183" y="345" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Numbers give the order the work</tspan><tspan x="2183" dy="24">was done.</tspan></text>
+<text x="2183" y="403" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Grey monospace text under a step</tspan><tspan x="2183" dy="24">is the file, command or commit to</tspan><tspan x="2183" dy="24">open when you zoom in.</tspan></text>
+<text x="2183" y="485" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Red result = a problem. Green</tspan><tspan x="2183" dy="24">result = a check passed.</tspan></text>
+<text x="2183" y="543" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Steps 6 to 10 and 19 are expanded</tspan><tspan x="2183" dy="24">on the detail page.</tspan></text>
+</g>
+<g id="step-06">
+<rect x="65" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="101" cy="799" r="19" fill="#2563EB"/>
+<text x="101" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">6</tspan></text>
+<text x="131" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Merge read pairs</tspan></text>
+<text x="83" y="849" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">Forward and reverse reads</tspan><tspan x="83" dy="26">overlap; combining them fixes</tspan><tspan x="83" dy="26">sequencing errors and gives one</tspan><tspan x="83" dy="26">full-length read.</tspan></text>
+<text x="83" y="957" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">displayseq/merge.py</tspan><tspan x="83" dy="21">tests/test_merge.py</tspan><tspan x="83" dy="21">commit 4dcf488</tspan></text>
+</g>
+<g id="step-07">
+<rect x="485" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="521" cy="799" r="19" fill="#2563EB"/>
+<text x="521" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="521" dy="0">7</tspan></text>
+<text x="551" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="551" dy="0">Find flanks, cut out</tspan><tspan x="551" dy="30">and filter the</tspan><tspan x="551" dy="30">peptide</tspan></text>
+<text x="503" y="899" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="503" dy="0">Constant DNA on each side marks</tspan><tspan x="503" dy="26">the 15-aa peptide; drop</tspan><tspan x="503" dy="26">wrong-length reads and reads</tspan><tspan x="503" dy="26">likely to contain errors.</tspan></text>
+<text x="503" y="1007" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="503" dy="0">displayseq/extract.py</tspan><tspan x="503" dy="21">tests/test_count.py</tspan><tspan x="503" dy="21">commit c6aca41</tspan></text>
+</g>
+<g id="step-08">
+<rect x="905" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="941" cy="799" r="19" fill="#2563EB"/>
+<text x="941" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">8</tspan></text>
+<text x="971" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Count unique</tspan><tspan x="971" dy="30">peptides</tspan></text>
+<text x="923" y="869" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Turn raw reads into a table: how</tspan><tspan x="923" dy="26">many times each peptide was seen</tspan><tspan x="923" dy="26">in each sample.</tspan></text>
+<text x="923" y="955" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="923" dy="0">Unique sequences R0 / R3+ /</tspan><tspan x="923" dy="26">R3-: 21,488 / 18,393 /</tspan><tspan x="923" dy="26">19,114</tspan></text>
+<text x="923" y="1035" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">displayseq count</tspan><tspan x="923" dy="21">displayseq/count.py</tspan><tspan x="923" dy="21">commit c6aca41</tspan></text>
+</g>
+<g id="step-09">
+<rect x="1325" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1361" cy="799" r="19" fill="#2563EB"/>
+<text x="1361" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1361" dy="0">9</tspan></text>
+<text x="1391" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1391" dy="0">Compute enrichment</tspan></text>
+<text x="1343" y="849" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1343" dy="0">Compare how common each peptide</tspan><tspan x="1343" dy="26">is after selection vs before</tspan><tspan x="1343" dy="26">(log2 fold change) with a noise</tspan><tspan x="1343" dy="26">estimate.</tspan></text>
+<text x="1343" y="957" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1343" dy="0">displayseq enrich</tspan><tspan x="1343" dy="21">displayseq/enrichment.py</tspan><tspan x="1343" dy="21">tests/test_enrichment.py</tspan><tspan x="1343" dy="21">commit b5da4ec</tspan></text>
+</g>
+<g id="step-10">
+<rect x="1745" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1781" cy="799" r="19" fill="#2563EB"/>
+<text x="1781" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1781" dy="0">10</tspan></text>
+<text x="1811" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1811" dy="0">Call hits: first</tspan><tspan x="1811" dy="30">rule</tspan><tspan x="1811" dy="30">(background-subtracted)</tspan></text>
+<text x="1763" y="899" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1763" dy="0">Hit = at least 10 reads and 2x</tspan><tspan x="1763" dy="26">up vs unselected AND vs the</tspan><tspan x="1763" dy="26">negative fraction, beyond 3</tspan><tspan x="1763" dy="26">standard errors.</tspan></text>
+<text x="1763" y="1011" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1763" dy="0">774 hits</tspan></text>
+<text x="1763" y="1039" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1763" dy="0">displayseq/cli.py</tspan><tspan x="1763" dy="21">tests/test_cli.py</tspan><tspan x="1763" dy="21">commit 950dce4</tspan></text>
+</g>
+<g id="step-11">
+<rect x="2165" y="763" width="370" height="379" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="2201" cy="799" r="19" fill="#2563EB"/>
+<text x="2201" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="2201" dy="0">11</tspan></text>
+<text x="2231" y="807" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2231" dy="0">Compare with the</tspan><tspan x="2231" dy="30">authors' 2,467 hits</tspan></text>
+<text x="2183" y="869" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Do our counts and hits agree</tspan><tspan x="2183" dy="26">with the published list?</tspan></text>
+<text x="2183" y="929" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="2183" dy="0">Counts agree (Spearman</tspan><tspan x="2183" dy="26">0.97-0.99). 765 of 774 hits</tspan><tspan x="2183" dy="26">are theirs (98.8%), but we</tspan><tspan x="2183" dy="26">find only 31.0% of their</tspan><tspan x="2183" dy="26">2,467.</tspan></text>
+<text x="2183" y="1061" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="2183" dy="0">scripts/compare_to_paper.py</tspan><tspan x="2183" dy="21">results/comparison.md</tspan><tspan x="2183" dy="21">commits ea140bb, 951e0b1</tspan></text>
+</g>
+<g id="step-12">
+<rect x="65" y="1277" width="370" height="426" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="101" cy="1313" r="19" fill="#2563EB"/>
+<text x="101" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">12</tspan></text>
+<text x="131" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Check against 14</tspan><tspan x="131" dy="30">binders and 2</tspan><tspan x="131" dy="30">non-binders</tspan></text>
+<text x="83" y="1413" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">Measured binding strengths</tspan><tspan x="83" dy="26">(IC50, Table 2) tell us which</tspan><tspan x="83" dy="26">peptides truly bind.</tspan></text>
+<text x="83" y="1499" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="83" dy="0">First rule finds 9 of 14</tspan><tspan x="83" dy="26">binders (0 of 2 non-binders</tspan><tspan x="83" dy="26">called)</tspan></text>
+<text x="83" y="1579" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">Table 2, fluorescence</tspan><tspan x="83" dy="21">polarization</tspan><tspan x="83" dy="21">ad-hoc check; result in README,</tspan><tspan x="83" dy="21">not a committed script</tspan></text>
+</g>
+<g id="step-13">
+<polygon points="670.0,1277 855,1490.0 670.0,1703 485,1490.0" fill="#EDE3FF" stroke="#7C3AED" stroke-width="3"/>
+<circle cx="670.0" cy="1362.2" r="19" fill="#7C3AED"/>
+<text x="670.0" y="1370.2" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="670.0" dy="0">13</tspan></text>
+<text x="670.0" y="1456.0" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#7C3AED" text-anchor="middle"><tspan x="670.0" dy="0">DECISION POINT</tspan></text>
+<text x="670.0" y="1486.0" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="middle"><tspan x="670.0" dy="0">Bug in our</tspan><tspan x="670.0" dy="28">code, or a</tspan><tspan x="670.0" dy="28">different</tspan><tspan x="670.0" dy="28">definition?</tspan></text>
+</g>
+<g id="step-14">
+<rect x="905" y="1277" width="370" height="426" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="941" cy="1313" r="19" fill="#2563EB"/>
+<text x="941" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">14</tspan></text>
+<text x="971" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Audit our own</tspan><tspan x="971" dy="30">pipeline for bugs</tspan></text>
+<text x="923" y="1383" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Rule out our code first: merge,</tspan><tspan x="923" dy="26">flanks, normalization, and</tspan><tspan x="923" dy="26">whether negative-vs-unselected</tspan><tspan x="923" dy="26">is computed like</tspan><tspan x="923" dy="26">positive-vs-unselected.</tspan></text>
+<text x="923" y="1521" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="923" dy="0">No bug found: authors' own</tspan><tspan x="923" dy="26">counts give 756 hits, ours</tspan><tspan x="923" dy="26">774</tspan></text>
+<text x="923" y="1601" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">displayseq/enrichment.py</tspan><tspan x="923" dy="21">tests/test_enrichment.py</tspan><tspan x="923" dy="21">(symmetry test)</tspan><tspan x="923" dy="21">commit 812464e</tspan></text>
+</g>
+<g id="step-15">
+<rect x="1325" y="1277" width="370" height="426" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="1361" cy="1313" r="19" fill="#D97706"/>
+<text x="1361" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1361" dy="0">15</tspan></text>
+<text x="1391" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1391" dy="0">Re-read the paper's</tspan><tspan x="1391" dy="30">hit rule</tspan></text>
+<text x="1343" y="1383" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1343" dy="0">Which samples and thresholds</tspan><tspan x="1343" dy="26">define a hit, and is a negative</tspan><tspan x="1343" dy="26">fraction used at all?</tspan></text>
+<text x="1343" y="1469" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1343" dy="0">Rule: freq(R2+) &gt; freq(R1+)</tspan><tspan x="1343" dy="26">AND doped R3 &gt;= 10 reads. No</tspan><tspan x="1343" dy="26">negative fraction.</tspan></text>
+<text x="1343" y="1549" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1343" dy="0">main text, Methods, Fig. 1</tspan><tspan x="1343" dy="21">legends</tspan></text>
+</g>
+<g id="step-16">
+<rect x="1745" y="1277" width="370" height="426" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1781" cy="1313" r="19" fill="#2563EB"/>
+<text x="1781" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1781" dy="0">16</tspan></text>
+<text x="1811" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1811" dy="0">Test whether R3- is</tspan><tspan x="1811" dy="30">really a null</tspan></text>
+<text x="1763" y="1383" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1763" dy="0">Do the missed hits look like</tspan><tspan x="1763" dy="26">binders in R3-, or like poorly</tspan><tspan x="1763" dy="26">sampled non-binders?</tspan></text>
+<text x="1763" y="1469" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="1763" dy="0">57.1% of R3- reads are from</tspan><tspan x="1763" dy="26">the 2,467 hits (R0 23.2%,</tspan><tspan x="1763" dy="26">R1- 8.9%). Missed hits:</tspan><tspan x="1763" dy="26">median 47 reads in R3-.</tspan></text>
+<text x="1763" y="1575" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1763" dy="0">scripts/compare_to_paper.py</tspan><tspan x="1763" dy="21">(breakdown)</tspan><tspan x="1763" dy="21">other analyses ad hoc, numbers in</tspan><tspan x="1763" dy="21">README</tspan></text>
+</g>
+<g id="step-17">
+<rect x="2165" y="1277" width="370" height="426" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="2201" cy="1313" r="19" fill="#D97706"/>
+<text x="2201" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="2201" dy="0">17</tspan></text>
+<text x="2231" y="1321" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2231" dy="0">Diagnosis:</tspan><tspan x="2231" dy="30">definition, not a</tspan><tspan x="2231" dy="30">bug</tspan></text>
+<text x="2183" y="1413" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">R3- is the column flow-through</tspan><tspan x="2183" dy="26">of an already-converged pool,</tspan><tspan x="2183" dy="26">not a null. Subtracting it</tspan><tspan x="2183" dy="26">removes true binders.</tspan></text>
+<text x="2183" y="1525" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="2183" dy="0">1,599 of the paper's 2,467</tspan><tspan x="2183" dy="26">hits lost; includes the 14.4</tspan><tspan x="2183" dy="26">nM binder</tspan></text>
+<text x="2183" y="1605" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="2183" dy="0">README, section: Why</tspan><tspan x="2183" dy="21">background-subtracted misses</tspan><tspan x="2183" dy="21">1,599</tspan></text>
+</g>
+<g id="step-18">
+<rect x="65" y="1838" width="370" height="581" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="101" cy="1874" r="19" fill="#D97706"/>
+<text x="101" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">18</tspan></text>
+<text x="131" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Download 3 more runs</tspan></text>
+<text x="83" y="1924" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">The samples the paper's rule</tspan><tspan x="83" dy="26">really uses: Round 1 and 2</tspan><tspan x="83" dy="26">positives and doped Round 3.</tspan></text>
+<text x="83" y="2010" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="83" dy="0">md5 sums matched</tspan></text>
+<text x="83" y="2038" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">SRR18002496 (R1+)</tspan><tspan x="83" dy="21">SRR18002489 (R2+)</tspan><tspan x="83" dy="21">SRR18002457 (doped R3)</tspan><tspan x="83" dy="21">download_data.sh --all, commit</tspan><tspan x="83" dy="21">0151a5f</tspan></text>
+</g>
+<g id="step-19">
+<rect x="485" y="1838" width="370" height="581" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="521" cy="1874" r="19" fill="#2563EB"/>
+<text x="521" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="521" dy="0">19</tspan></text>
+<text x="551" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="551" dy="0">Keep all three rules</tspan><tspan x="551" dy="30">as options</tspan></text>
+<text x="503" y="1944" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="503" dy="0">Thresholds fixed in advance and</tspan><tspan x="503" dy="26">not tuned to match the paper.</tspan></text>
+<text x="503" y="2004" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="503" dy="0">39 tests pass (34 at v1)</tspan></text>
+<text x="503" y="2032" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="503" dy="0">--criterion option in</tspan><tspan x="503" dy="21">displayseq/enrichment.py, cli.py</tspan><tspan x="503" dy="21">commit 812464e</tspan></text>
+</g>
+<g id="step-21">
+<rect x="2165" y="1838" width="370" height="581" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="2201" cy="1874" r="19" fill="#2563EB"/>
+<text x="2201" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="2201" dy="0">21</tspan></text>
+<text x="2231" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2231" dy="0">Tests, README and</tspan><tspan x="2231" dy="30">pull request</tspan></text>
+<text x="2183" y="1944" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2183" dy="0">Make it re-runnable and</tspan><tspan x="2183" dy="26">reviewable: synthetic-read</tspan><tspan x="2183" dy="26">tests, results and caveats in</tspan><tspan x="2183" dy="26">the README, one-command script.</tspan></text>
+<text x="2183" y="2052" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="2183" dy="0">tests/</tspan><tspan x="2183" dy="21">README.md</tspan><tspan x="2183" dy="21">scripts/run_pipeline.sh</tspan><tspan x="2183" dy="21">PR #1, commits c25d8dd, 0151a5f</tspan></text>
+</g>
+<g id="step-20">
+<rect x="905" y="1838" width="1210" height="581" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="941" cy="1874" r="19" fill="#2563EB"/>
+<text x="941" y="1882" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">20</tspan></text>
+<text x="971" y="1880" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Run all three rules on the same data, compare with the authors' 2,467</tspan></text>
+<text x="923" y="1908" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Same FASTQ-derived counts, thresholds fixed beforehand. Precision and recall are against the authors' list.</tspan></text>
+<g id="option-1">
+<rect x="923" y="1942" width="378" height="300" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3" />
+<rect x="923" y="1942" width="378" height="38" rx="12" fill="#B91C1C"/>
+<text x="935" y="1968" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="start"><tspan x="935" dy="0">V1, FIRST ATTEMPT</tspan></text>
+<text x="935" y="2008" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="935" dy="0">background-subtracted</tspan></text>
+<text x="935" y="2032.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="935" dy="0">R3+ vs R0 and vs R3-</tspan></text>
+<text x="935" y="2066.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="935" dy="0">774 hits</tspan></text>
+<text x="935" y="2101.9" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="935" dy="0">98.8% precision</tspan></text>
+<text x="935" y="2137.2000000000003" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="935" dy="0">31.0% recall</tspan></text>
+<text x="935" y="2172.5000000000005" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#B91C1C" text-anchor="start"><tspan x="935" dy="0">9 of 14 binders</tspan></text>
+<text x="935" y="2211.8000000000006" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="935" dy="0">Misses true binders: R3- is not a null.</tspan></text>
+</g>
+<g id="option-2">
+<rect x="1321" y="1942" width="378" height="300" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="3" />
+<rect x="1321" y="1942" width="378" height="38" rx="12" fill="#B45309"/>
+<text x="1333" y="1968" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="start"><tspan x="1333" dy="0">MIDDLE CASE</tspan></text>
+<text x="1333" y="2008" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1333" dy="0">unselected-only</tspan></text>
+<text x="1333" y="2032.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1333" dy="0">R3+ vs R0 only, same thresholds</tspan></text>
+<text x="1333" y="2066.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1333" dy="0">1,739 hits</tspan></text>
+<text x="1333" y="2101.9" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1333" dy="0">96.3% precision</tspan></text>
+<text x="1333" y="2137.2000000000003" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#B45309" text-anchor="start"><tspan x="1333" dy="0">67.9% recall</tspan></text>
+<text x="1333" y="2172.5000000000005" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#B45309" text-anchor="start"><tspan x="1333" dy="0">13 of 14 binders</tspan></text>
+<text x="1333" y="2211.8000000000006" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1333" dy="0">No negative fraction, no doped arm.</tspan></text>
+</g>
+<g id="option-3">
+<rect x="1719" y="1942" width="378" height="300" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="3" />
+<rect x="1719" y="1942" width="378" height="38" rx="12" fill="#15803D"/>
+<text x="1731" y="1968" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="start"><tspan x="1731" dy="0">THE PAPER'S RULE</tspan></text>
+<text x="1731" y="2008" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1731" dy="0">paper-ratio + doped</tspan></text>
+<text x="1731" y="2032.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1731" dy="0">R2+ &gt; R1+ and doped R3 &gt;= 10 reads</tspan></text>
+<text x="1731" y="2066.6" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1731" dy="0">2,528 hits</tspan></text>
+<text x="1731" y="2101.9" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1731" dy="0">94.7% precision</tspan></text>
+<text x="1731" y="2137.2000000000003" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="1731" dy="0">97.1% recall</tspan></text>
+<text x="1731" y="2172.5000000000005" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#15803D" text-anchor="start"><tspan x="1731" dy="0">14 of 14 binders</tspan></text>
+<text x="1731" y="2211.8000000000006" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="17" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1731" dy="0">Matches the authors' two-arm design.</tspan></text>
+</g>
+<text x="923" y="2268" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#374151" text-anchor="start"><tspan x="923" dy="0">All three call 0 of 2 agreed non-binders (IC50 &gt; 50 uM).</tspan></text>
+<text x="923" y="2307.4" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">scripts/compare_to_paper.py --extra</tspan><tspan x="923" dy="21">scripts/run_pipeline.sh --all</tspan><tspan x="923" dy="21">results/comparison.md, commit 0151a5f</tspan></text>
+</g>
+<path d="M438,451.5 L482,451.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,451.5 L902,451.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1278,451.5 L1322,451.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1698,451.5 L1742,451.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M438,952.5 L482,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,952.5 L902,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1278,952.5 L1322,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1698,952.5 L1742,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2118,952.5 L2162,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M438,1490.0 L482,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,1490.0 L902,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1278,1490.0 L1322,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1698,1490.0 L1742,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2118,1490.0 L2162,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M438,2128.5 L482,2128.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,2128.5 L902,2128.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2118,2128.5 L2162,2128.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1930.0,631 L1930.0,650 L28,650 L28,952.5 L62,952.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2350.0,1145 L2350.0,1164 L28,1164 L28,1490.0 L62,1490.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2350.0,1706 L2350.0,1725 L28,1725 L28,2128.5 L62,2128.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="65" y="2499" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="65" dy="0">Not resolved: how much of R3- is uninduced cells vs binders that came off during the overnight exchange; no replicates, so the noise estimate covers counting noise only.</tspan></text>
+<text x="65" y="2531" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="65" dy="0">Numbers: results/comparison.md, README.md, data/runs.tsv in this repo.  Fixed thresholds throughout (10 reads, 2x, 3 SE; paper: freq &gt; freq, doped &gt;= 10 reads).</tspan></text>
+</svg>
