@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Raw sequencing data and big intermediate files are never committed.
+data/raw/
+data/reference/
+work/

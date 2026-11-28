@@ -1,0 +1,11 @@
+metric	value
+pairs_total	287692
+not_merged	32702
+no_flank_5	2738
+no_flank_3	4892
+bad_length	17020
+non_acgt	3312
+low_quality	3062
+kept	223966
+unique_dna_sequences	18393
+unique_peptides	16313
