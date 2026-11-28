@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1416" viewBox="0 0 2600 1416">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<rect width="2600" height="1416" fill="#FFFFFF"/>
+<text x="65" y="80" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="46" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="65" dy="0">Detail: from raw reads to hit calls (steps 6 to 10 and 19)</tspan></text>
+<text x="65" y="125" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="65" dy="0">Counting runs once per sample (displayseq count); enrichment compares samples (displayseq enrich). Blue = code we wrote. Numbers are from our runs.</tspan></text>
+<rect x="37" y="177" width="2526" height="547" rx="22" fill="#EAF2FF"/>
+<text x="65" y="213" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1D4ED8" text-anchor="start"><tspan x="65" dy="0">Counting: one sample at a time (displayseq count)</tspan></text>
+<rect x="37" y="790" width="2526" height="522" rx="22" fill="#EAF2FF"/>
+<text x="65" y="826" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1D4ED8" text-anchor="start"><tspan x="65" dy="0">Enrichment: compare samples (displayseq enrich)</tspan></text>
+<g id="d-01">
+<rect x="65" y="235" width="370" height="463" rx="14" fill="#FFF1CC" stroke="#D97706" stroke-width="3" />
+<circle cx="101" cy="271" r="19" fill="#D97706"/>
+<text x="101" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">a</tspan></text>
+<text x="131" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Input: 2 FASTQ files</tspan><tspan x="131" dy="30">per sample</tspan></text>
+<text x="83" y="341" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">Read 1 and read 2 of the same</tspan><tspan x="83" dy="26">DNA fragment, with a quality</tspan><tspan x="83" dy="26">score for every base.</tspan></text>
+<text x="83" y="423" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">data/raw/SRRxxxx_1.fastq.gz</tspan><tspan x="83" dy="21">data/raw/SRRxxxx_2.fastq.gz</tspan><tspan x="83" dy="21">displayseq/fastq.py</tspan></text>
+</g>
+<g id="d-02">
+<rect x="485" y="235" width="370" height="463" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="521" cy="271" r="19" fill="#2563EB"/>
+<text x="521" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="521" dy="0">b</tspan></text>
+<text x="551" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="551" dy="0">Merge the pair into</tspan><tspan x="551" dy="30">one read</tspan></text>
+<text x="503" y="341" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="503" dy="0">Step 6. Reads overlap in the</tspan><tspan x="503" dy="26">middle, so we can check each</tspan><tspan x="503" dy="26">base twice.</tspan></text>
+<circle cx="508" cy="420" r="3.5" fill="#374151"/>
+<text x="523" y="426" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">Reverse-complement read 2,</tspan><tspan x="523" dy="25">slide to find the overlap (at</tspan><tspan x="523" dy="25">least 20 nt)</tspan></text>
+<circle cx="508" cy="500" r="3.5" fill="#374151"/>
+<text x="523" y="506" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">Bases agree: quality goes up.</tspan><tspan x="523" dy="25">Disagree: higher-quality base</tspan><tspan x="523" dy="25">wins; a tie becomes N</tspan></text>
+<circle cx="508" cy="580" r="3.5" fill="#374151"/>
+<text x="523" y="586" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">Drop the pair if no overlap or</tspan><tspan x="523" dy="25">more than 10% mismatches</tspan></text>
+<text x="503" y="638" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="503" dy="0">displayseq/merge.py</tspan><tspan x="503" dy="21">tests/test_merge.py</tspan></text>
+</g>
+<g id="d-03">
+<rect x="905" y="235" width="370" height="463" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="941" cy="271" r="19" fill="#2563EB"/>
+<text x="941" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">c</tspan></text>
+<text x="971" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Find flanks, cut out</tspan><tspan x="971" dy="30">the peptide</tspan></text>
+<text x="923" y="341" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Step 7. The constant DNA on each</tspan><tspan x="923" dy="26">side of the peptide is the</tspan><tspan x="923" dy="26">landmark.</tspan></text>
+<circle cx="928" cy="420" r="3.5" fill="#374151"/>
+<text x="943" y="426" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="943" dy="0">Look for the 5' and 3' constant</tspan><tspan x="943" dy="25">sequences (up to 2 mismatches</tspan><tspan x="943" dy="25">each)</tspan></text>
+<circle cx="928" cy="500" r="3.5" fill="#374151"/>
+<text x="943" y="506" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="943" dy="0">Keep what lies between them;</tspan><tspan x="943" dy="25">reads missing a flank are</tspan><tspan x="943" dy="25">dropped</tspan></text>
+<text x="923" y="583" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">displayseq/extract.py</tspan><tspan x="923" dy="21">tests/test_count.py</tspan></text>
+</g>
+<g id="d-04">
+<rect x="1325" y="235" width="370" height="463" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1361" cy="271" r="19" fill="#2563EB"/>
+<text x="1361" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1361" dy="0">d</tspan></text>
+<text x="1391" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1391" dy="0">Filter the peptide</tspan><tspan x="1391" dy="30">DNA</tspan></text>
+<text x="1343" y="341" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1343" dy="0">Step 7. Keep only reads that are</tspan><tspan x="1343" dy="26">very likely to be the real</tspan><tspan x="1343" dy="26">peptide.</tspan></text>
+<circle cx="1348" cy="420" r="3.5" fill="#374151"/>
+<text x="1363" y="426" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1363" dy="0">Exactly 45 nt (15 amino acids)</tspan></text>
+<circle cx="1348" cy="450" r="3.5" fill="#374151"/>
+<text x="1363" y="456" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1363" dy="0">Only A, C, G, T (no N)</tspan></text>
+<circle cx="1348" cy="480" r="3.5" fill="#374151"/>
+<text x="1363" y="486" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1363" dy="0">Expected errors at most 1 (sum</tspan><tspan x="1363" dy="25">of 10^(-Q/10) over the bases)</tspan></text>
+<text x="1343" y="538" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1343" dy="0">displayseq/extract.py</tspan></text>
+</g>
+<g id="d-05">
+<rect x="1745" y="235" width="370" height="463" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1781" cy="271" r="19" fill="#2563EB"/>
+<text x="1781" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1781" dy="0">e</tspan></text>
+<text x="1811" y="279" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1811" dy="0">Count unique</tspan><tspan x="1811" dy="30">peptides</tspan></text>
+<text x="1763" y="341" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1763" dy="0">Step 8. Tally reads per unique</tspan><tspan x="1763" dy="26">peptide DNA sequence.</tspan></text>
+<circle cx="1768" cy="394" r="3.5" fill="#374151"/>
+<text x="1783" y="400" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1783" dy="0">Writes &lt;run&gt;.counts.tsv (DNA,</tspan><tspan x="1783" dy="25">peptide, count)</tspan></text>
+<circle cx="1768" cy="449" r="3.5" fill="#374151"/>
+<text x="1783" y="455" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1783" dy="0">Writes &lt;run&gt;.stats.tsv (what</tspan><tspan x="1783" dy="25">happened to the reads)</tspan></text>
+<text x="1763" y="507" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1763" dy="0">displayseq count</tspan><tspan x="1763" dy="21">displayseq/count.py</tspan></text>
+</g>
+<path d="M438,466.5 L482,466.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,466.5 L902,466.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1278,466.5 L1322,466.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1698,466.5 L1742,466.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="read-fate-table">
+<rect x="2165" y="235" width="370" height="463" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" />
+<text x="2183" y="271" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2183" dy="0">What happened to the reads</tspan></text>
+<text x="2183" y="307" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2183" dy="0">R0</tspan></text>
+<text x="2243" y="307" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">334,970 pairs in</tspan></text>
+<text x="2243" y="331" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">196,262 kept (58.6%)</tspan></text>
+<text x="2243" y="355" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">21,488 unique sequences</tspan></text>
+<text x="2183" y="395" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2183" dy="0">R3+</tspan></text>
+<text x="2243" y="395" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">287,692 pairs in</tspan></text>
+<text x="2243" y="419" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">223,966 kept (77.8%)</tspan></text>
+<text x="2243" y="443" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">18,393 unique sequences</tspan></text>
+<text x="2183" y="483" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="2183" dy="0">R3-</tspan></text>
+<text x="2243" y="483" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">241,221 pairs in</tspan></text>
+<text x="2243" y="507" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">192,672 kept (79.9%)</tspan></text>
+<text x="2243" y="531" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="2243" dy="0">19,114 unique sequences</tspan></text>
+<text x="2183" y="577" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="2183" dy="0">Library has 11,040 designed peptides, so</tspan><tspan x="2183" dy="20">many unique sequences are low-count</tspan><tspan x="2183" dy="20">errors. R0: 28% of pairs do not merge;</tspan><tspan x="2183" dy="20">in the first 20,000 pairs 85% of those</tspan><tspan x="2183" dy="20">are short read-throughs, not a bug.</tspan></text>
+</g>
+<path d="M2118,466.5 L2162,466.5" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="d-06">
+<rect x="65" y="848" width="370" height="438" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="101" cy="884" r="19" fill="#2563EB"/>
+<text x="101" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="101" dy="0">f</tspan></text>
+<text x="131" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="131" dy="0">Turn counts into</tspan><tspan x="131" dy="30">frequencies</tspan></text>
+<text x="83" y="954" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="83" dy="0">Step 9. Add a pseudocount of 0.5</tspan><tspan x="83" dy="26">so a peptide with zero reads</tspan><tspan x="83" dy="26">never gives log(0).</tspan></text>
+<circle cx="88" cy="1033" r="3.5" fill="#374151"/>
+<text x="103" y="1039" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="103" dy="0">freq = (count + 0.5) / (total</tspan><tspan x="103" dy="25">reads + 0.5 x number of</tspan><tspan x="103" dy="25">sequences)</tspan></text>
+<circle cx="88" cy="1113" r="3.5" fill="#374151"/>
+<text x="103" y="1119" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="103" dy="0">Each sample divided by its own</tspan><tspan x="103" dy="25">total, so deeper sequencing</tspan><tspan x="103" dy="25">does not matter</tspan></text>
+<text x="83" y="1196" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="83" dy="0">displayseq/enrichment.py</tspan></text>
+</g>
+<g id="d-07">
+<rect x="485" y="848" width="370" height="438" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="521" cy="884" r="19" fill="#2563EB"/>
+<text x="521" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="521" dy="0">g</tspan></text>
+<text x="551" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="551" dy="0">Log2 fold changes</tspan><tspan x="551" dy="30">with noise</tspan></text>
+<text x="503" y="954" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="503" dy="0">Step 9. How many times more</tspan><tspan x="503" dy="26">common after selection, on a</tspan><tspan x="503" dy="26">log2 scale (+1 = 2x).</tspan></text>
+<circle cx="508" cy="1033" r="3.5" fill="#374151"/>
+<text x="523" y="1039" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">pos vs unsel = R3+ / R0</tspan></text>
+<circle cx="508" cy="1063" r="3.5" fill="#374151"/>
+<text x="523" y="1069" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">neg vs unsel = R3- / R0</tspan></text>
+<circle cx="508" cy="1093" r="3.5" fill="#374151"/>
+<text x="523" y="1099" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">pos vs neg = R3+ / R3-</tspan></text>
+<circle cx="508" cy="1123" r="3.5" fill="#374151"/>
+<text x="523" y="1129" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="523" dy="0">Standard error from counting</tspan><tspan x="523" dy="25">noise: rare peptides are less</tspan><tspan x="523" dy="25">certain</tspan></text>
+<text x="503" y="1206" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="503" dy="0">displayseq enrich</tspan><tspan x="503" dy="21">tests/test_enrichment.py</tspan></text>
+</g>
+<g id="d-08">
+<rect x="905" y="848" width="750" height="438" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="941" cy="884" r="19" fill="#2563EB"/>
+<text x="941" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="941" dy="0">h</tspan></text>
+<text x="971" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="971" dy="0">Hit rule: 3 options (--criterion)</tspan></text>
+<text x="923" y="934" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="923" dy="0">Steps 10 and 19. Thresholds fixed in advance.</tspan></text>
+<circle cx="928" cy="961" r="3.5" fill="#374151"/>
+<text x="943" y="967" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="943" dy="0">background-subtracted: 10+ R3+ reads, pos vs unsel and pos vs neg both</tspan><tspan x="943" dy="25">&gt;= 1 (2x), each more than 3 SE above 0</tspan></text>
+<circle cx="928" cy="1016" r="3.5" fill="#374151"/>
+<text x="943" y="1022" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="943" dy="0">unselected-only: 10+ R3+ reads, pos vs unsel &gt;= 1, more than 3 SE</tspan><tspan x="943" dy="25">above 0</tspan></text>
+<circle cx="928" cy="1071" r="3.5" fill="#374151"/>
+<text x="943" y="1077" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="943" dy="0">paper-ratio: freq(positive) &gt; freq(unselected); with --doped also</tspan><tspan x="943" dy="25">doped R3 &gt;= 10 reads; no SE filter, no negative</tspan></text>
+<text x="923" y="1129" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="923" dy="0">--criterion background-subtracted | unselected-only | paper-ratio</tspan></text>
+</g>
+<g id="d-09">
+<rect x="1785" y="848" width="370" height="438" rx="14" fill="#DCEBFF" stroke="#2563EB" stroke-width="3" />
+<circle cx="1821" cy="884" r="19" fill="#2563EB"/>
+<text x="1821" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle"><tspan x="1821" dy="0">i</tspan></text>
+<text x="1851" y="892" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="start"><tspan x="1851" dy="0">Output and</tspan><tspan x="1851" dy="30">comparison</tspan></text>
+<text x="1803" y="954" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1803" dy="0">One row per sequence: counts,</tspan><tspan x="1803" dy="26">log2 fold changes, SEs, score,</tspan><tspan x="1803" dy="26">is_hit.</tspan></text>
+<circle cx="1808" cy="1033" r="3.5" fill="#374151"/>
+<text x="1823" y="1039" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1823" dy="0">work/enrichment.tsv: 774 hits</tspan><tspan x="1823" dy="25">(background-subtracted)</tspan></text>
+<circle cx="1808" cy="1088" r="3.5" fill="#374151"/>
+<text x="1823" y="1094" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1823" dy="0">work/enrichment_unsel.tsv:</tspan><tspan x="1823" dy="25">1,739 hits (unselected-only)</tspan></text>
+<circle cx="1808" cy="1143" r="3.5" fill="#374151"/>
+<text x="1823" y="1149" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#374151" text-anchor="start"><tspan x="1823" dy="0">work/enrichment_paper.tsv:</tspan><tspan x="1823" dy="25">2,528 hits (paper-ratio; inputs</tspan><tspan x="1823" dy="25">R1+, R2+, doped R3)</tspan></text>
+<text x="1803" y="1226" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="1803" dy="0">scripts/compare_to_paper.py</tspan><tspan x="1803" dy="21">results/comparison.md</tspan></text>
+</g>
+<path d="M438,1067.0 L482,1067.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M858,1067.0 L902,1067.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1658,1067.0 L1782,1067.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2350.0,701 L2350.0,728 L28,728 L28,1067.0 L62,1067.0" fill="none" stroke="#374151" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="265" y="762" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="265" dy="0">counts of R0, R3+, R3- (and R1+, R2+, doped R3 for the paper rule) go into enrichment</tspan></text>
+<text x="65" y="1376" font-family="Arial, Arimo, Helvetica, sans-serif" font-size="20" font-weight="normal" fill="#4B5563" text-anchor="start"><tspan x="65" dy="0">Defaults: 5' flank TATTGCTAGCGTTTTGGCAGCT, 3' flank GGTGGATCCGGTGGCGGAGAACAAAAATTAAT, peptide 45 nt. Change with displayseq count --flank-5 --flank-3 --min-length --max-length.</tspan></text>
+</svg>

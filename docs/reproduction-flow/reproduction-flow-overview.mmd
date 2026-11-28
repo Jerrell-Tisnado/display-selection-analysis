@@ -1,0 +1,66 @@
+%% Overview of how we reproduced Huisman et al. (eLife 2022). Same steps and numbers as
+%% reproduction-flow-overview.svg. Render at https://mermaid.live or with mermaid-cli.
+flowchart TD
+  classDef code fill:#DCEBFF,stroke:#2563EB,stroke-width:2px,color:#111
+  classDef non fill:#FFF1CC,stroke:#D97706,stroke-width:2px,color:#111
+  classDef decision fill:#EDE3FF,stroke:#7C3AED,stroke-width:3px,color:#111
+  classDef bad fill:#FDECEC,stroke:#B91C1C,stroke-width:2px,color:#111
+  classDef good fill:#E8F6EC,stroke:#15803D,stroke-width:2px,color:#111
+
+  subgraph A["A. Choose the data and learn the method (non-coding)"]
+    direction LR
+    S1["1. Survey candidate datasets<br/>5 ranked, 2 more checked and set aside<br/><i>docs/display-dataset-candidates.md</i>"]
+    S2["2. Choose PRJNA806475<br/>Ranked #1: paired-end, unselected R0, positive and negative fractions, doped null arm, authors' hit list<br/><i>50 runs, 19.62M read pairs, 3.10 GB</i>"]
+    S3["3. Read the paper and supplement<br/>Library of 11,040 15-mers; authors' DR401 hit list = 2,467<br/><i>eLife 10.7554/eLife.78589, Supplementary file 1</i>"]
+    S4["4. Pick 3 runs for a first attempt<br/>R0 unselected, R3 positive, R3 negative<br/><i>SRR18002499, SRR18002482, SRR18002479</i>"]
+    S5["5. Download reads and check md5<br/>All md5 sums matched (12 files by the end)<br/><i>scripts/download_data.sh, data/runs.tsv, 3a29bca</i>"]
+    S1 --> S2 --> S3 --> S4 --> S5
+  end
+
+  subgraph B["B. Build the pipeline and make a first attempt (coding, tests on synthetic reads)"]
+    direction LR
+    S6["6. Merge read pairs<br/>Overlap of read 1 and read 2 fixes errors<br/><i>displayseq/merge.py, tests/test_merge.py, 4dcf488</i>"]
+    S7["7. Find flanks, cut out and filter the peptide<br/>Constant DNA marks the 15-aa peptide<br/><i>displayseq/extract.py, tests/test_count.py, c6aca41</i>"]
+    S8["8. Count unique peptides<br/>Unique sequences R0 / R3+ / R3-: 21,488 / 18,393 / 19,114<br/><i>displayseq count, displayseq/count.py, c6aca41</i>"]
+    S9["9. Compute enrichment<br/>log2 fold change with a noise estimate<br/><i>displayseq enrich, displayseq/enrichment.py, b5da4ec</i>"]
+    S10["10. Call hits: first rule (background-subtracted)<br/>10+ reads, 2x over unselected AND negative, 3 SE<br/><b>774 hits</b><br/><i>displayseq/cli.py, tests/test_cli.py, 950dce4</i>"]
+    S11["11. Compare with the authors' 2,467 hits<br/>Counts agree (Spearman 0.97-0.99). 765 of 774 hits are theirs (98.8%), but only 31.0% of their 2,467 found<br/><i>scripts/compare_to_paper.py, results/comparison.md</i>"]
+    S6 --> S7 --> S8 --> S9 --> S10 --> S11
+  end
+
+  subgraph C["C. Check against the paper, hit a problem, diagnose it (the detour)"]
+    direction LR
+    S12["12. Check against 14 binders and 2 non-binders<br/>First rule finds 9 of 14 binders (0 of 2 non-binders called)<br/><i>Table 2 IC50s; ad-hoc check, result in README</i>"]
+    D13{{"13. DECISION POINT<br/>Bug in our code,<br/>or a different definition?"}}
+    S14["14. Audit our own pipeline for bugs<br/>No bug found: authors' own counts give 756 hits, ours 774<br/><i>tests/test_enrichment.py symmetry test, 812464e</i>"]
+    S15["15. Re-read the paper's hit rule<br/>freq(R2+) &gt; freq(R1+) AND doped R3 &gt;= 10 reads. No negative fraction<br/><i>main text, Methods, Fig. 1 legends</i>"]
+    S16["16. Test whether R3- is really a null<br/>57.1% of R3- reads are from the 2,467 hits (R0 23.2%, R1- 8.9%)<br/><i>scripts/compare_to_paper.py, other analyses ad hoc</i>"]
+    S17["17. Diagnosis: definition, not a bug<br/>R3- is the flow-through of an already-converged pool, not a null<br/>1,599 of the paper's 2,467 hits lost"]
+    S12 --> D13 --> S14 --> S15 --> S16 --> S17
+  end
+
+  subgraph D["D. Fix by comparing hit rules, then wrap up"]
+    direction LR
+    S18["18. Download 3 more runs<br/>R1+, R2+, doped R3; md5 matched<br/><i>download_data.sh --all, 0151a5f</i>"]
+    S19["19. Keep all three rules as options<br/>Thresholds fixed in advance, 39 tests pass<br/><i>--criterion in displayseq/enrichment.py, 812464e</i>"]
+    subgraph S20["20. Run all three rules on the same data (vs the authors' 2,467)"]
+      direction LR
+      O1["background-subtracted (v1, first attempt)<br/>774 hits, 98.8% precision, 31.0% recall<br/>9 of 14 binders"]
+      O2["unselected-only (middle case)<br/>1,739 hits, 96.3% precision, 67.9% recall<br/>13 of 14 binders"]
+      O3["paper-ratio + doped (the paper's rule)<br/>2,528 hits, 94.7% precision, 97.1% recall<br/>14 of 14 binders"]
+    end
+    S21["21. Tests, README and pull request<br/><i>tests/, README.md, scripts/run_pipeline.sh, PR #1</i>"]
+    S18 --> S19 --> S20 --> S21
+  end
+
+  S5 --> S6
+  S11 --> S12
+  S17 --> S18
+
+  class S1,S2,S3,S4,S5,S15,S17,S18 non
+  class S6,S7,S8,S9,S10,S12,S14,S16,S19,S21 code
+  class S11 code
+  class D13 decision
+  class O1 bad
+  class O2 non
+  class O3 good
