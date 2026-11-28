@@ -11,7 +11,7 @@ import argparse
 import sys
 
 from .count import count_sample, read_counts, write_counts, write_stats
-from .enrichment import collapse_to_peptides, compute_enrichment, write_enrichment
+from .enrichment import CRITERIA, collapse_to_peptides, compute_enrichment, write_enrichment
 from .extract import ExtractionSettings
 
 
@@ -45,20 +45,30 @@ def build_parser():
     count.add_argument("--limit", type=int, default=None, help="Only process the first N read pairs (for quick tests)")
 
     enrich = commands.add_parser(
-        "enrich", help="Compute per-sequence enrichment from three counts files")
-    enrich.add_argument("--unselected", required=True, help="counts.tsv of the unselected (round 0) sample")
+        "enrich", help="Compute per-sequence enrichment from counts files")
+    enrich.add_argument("--unselected", required=True,
+                        help="Reference counts.tsv (round 0, or round 1 positive for --criterion paper-ratio)")
     enrich.add_argument("--positive", required=True, help="counts.tsv of the positive sort fraction")
-    enrich.add_argument("--negative", required=True, help="counts.tsv of the negative sort fraction (background)")
+    enrich.add_argument("--negative", default=None,
+                        help="counts.tsv of the negative sort fraction (required for background-subtracted)")
+    enrich.add_argument("--doped", default=None,
+                        help="Optional doped-library counts.tsv (used with --criterion paper-ratio)")
     enrich.add_argument("-o", "--output", required=True, help="Enrichment table to write (TSV)")
+    enrich.add_argument("--criterion", choices=CRITERIA, default="background-subtracted",
+                        help="Hit-calling rule: background-subtracted (default, needs a true null --negative), "
+                             "unselected-only (same statistical thresholds without subtracting --negative), "
+                             "or paper-ratio (Huisman et al. 2022: freq_pos > freq_unsel, plus --doped >= 10)")
     enrich.add_argument("--by", choices=["peptide", "dna"], default="peptide",
                         help="Compare translated peptides (default) or exact DNA sequences")
     enrich.add_argument("--pseudocount", type=float, default=0.5, help="Added to every count (default: %(default)s)")
     enrich.add_argument("--min-positive-count", type=int, default=10,
                         help="A hit needs at least this many reads in the positive sample (default: %(default)s)")
     enrich.add_argument("--min-log2", type=float, default=1.0,
-                        help="A hit needs at least this log2 fold change over unselected and negative (default: %(default)s)")
+                        help="A hit needs at least this log2 fold change (default: %(default)s)")
     enrich.add_argument("--z-cutoff", type=float, default=3.0,
                         help="Number of standard errors the fold change must clear zero by (default: %(default)s)")
+    enrich.add_argument("--min-doped-count", type=int, default=10,
+                        help="Minimum reads in --doped for --criterion paper-ratio (default: %(default)s)")
     return parser
 
 
@@ -82,19 +92,28 @@ def run_count(args):
           f"({kept_percent:.1f}%), {len(counts)} unique sequences")
 
 
+def _load_sample(path, by):
+    counts = read_counts(path)
+    return collapse_to_peptides(counts) if by == "peptide" else counts
+
+
 def run_enrich(args):
-    samples = {}
-    for name in ("unselected", "positive", "negative"):
-        counts = read_counts(getattr(args, name))
-        samples[name] = collapse_to_peptides(counts) if args.by == "peptide" else counts
+    if args.criterion == "background-subtracted" and args.negative is None:
+        raise SystemExit("error: --negative is required for --criterion background-subtracted")
+    unselected = _load_sample(args.unselected, args.by)
+    positive = _load_sample(args.positive, args.by)
+    negative = _load_sample(args.negative, args.by) if args.negative is not None else None
+    doped = _load_sample(args.doped, args.by) if args.doped is not None else None
+
     rows = compute_enrichment(
-        samples["unselected"], samples["positive"], samples["negative"],
+        unselected, positive, negative,
         pseudocount=args.pseudocount, min_positive_count=args.min_positive_count,
         min_log2=args.min_log2, z_cutoff=args.z_cutoff,
+        criterion=args.criterion, doped=doped, min_doped_count=args.min_doped_count,
     )
     write_enrichment(rows, args.output)
     n_hits = sum(row["is_hit"] for row in rows)
-    print(f"{args.output}: {len(rows)} sequences, {n_hits} called as hits")
+    print(f"{args.output}: {len(rows)} sequences, {n_hits} called as hits ({args.criterion})")
 
 
 def main(argv=None):

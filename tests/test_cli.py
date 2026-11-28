@@ -43,3 +43,31 @@ def test_count_then_enrich_end_to_end(tmp_path):
     assert rows[0]["is_hit"]
     assert rows[0]["count_unselected"] == 20 and rows[0]["count_positive"] == 150
     assert sum(row["is_hit"] for row in rows) == 1
+
+    # unselected-only runs without --negative
+    unsel_out = tmp_path / "enrichment_unsel.tsv"
+    main([
+        "enrich",
+        "--unselected", str(tmp_path / "unsel.counts.tsv"),
+        "--positive", str(tmp_path / "pos.counts.tsv"),
+        "--criterion", "unselected-only",
+        "-o", str(unsel_out),
+    ])
+    unsel_rows = read_enrichment(unsel_out)
+    assert unsel_rows[0]["sequence"] == translate(BINDER) and unsel_rows[0]["is_hit"]
+
+    # paper-ratio with --doped applies Huisman et al.'s combined rule
+    paper_out = tmp_path / "enrichment_paper.tsv"
+    main([
+        "enrich",
+        "--unselected", str(tmp_path / "unsel.counts.tsv"),
+        "--positive", str(tmp_path / "pos.counts.tsv"),
+        "--doped", str(tmp_path / "pos.counts.tsv"),
+        "--criterion", "paper-ratio",
+        "-o", str(paper_out),
+    ])
+    paper_rows = {r["sequence"]: r for r in read_enrichment(paper_out)}
+    assert paper_rows[translate(BINDER)]["is_hit"]
+    assert paper_rows[translate(BINDER)]["count_doped"] == 150
+    assert not paper_rows[translate(OTHER)]["is_hit"]
+

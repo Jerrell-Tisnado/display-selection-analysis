@@ -117,3 +117,66 @@ def test_enrichment_file_roundtrip(tmp_path):
     assert loaded[0]["is_hit"] is True
     assert loaded[0]["count_positive"] == 600
     assert loaded[0]["log2_pos_vs_neg"] == pytest.approx(rows[0]["log2_pos_vs_neg"], rel=1e-5)
+
+
+def test_pos_and_neg_comparisons_are_symmetric():
+    # Identical positive and negative samples must give identical fold changes vs unselected
+    # and exactly zero log2_pos_vs_neg.
+    table = by_sequence(compute_enrichment(UNSELECTED, POSITIVE, POSITIVE))
+    for row in table.values():
+        assert row["log2_pos_vs_unsel"] == pytest.approx(row["log2_neg_vs_unsel"])
+        assert row["se_pos_vs_unsel"] == pytest.approx(row["se_neg_vs_unsel"])
+        assert row["log2_pos_vs_neg"] == pytest.approx(0.0)
+
+
+def test_unselected_only_ignores_contaminated_negative():
+    # CARRYOVER is enriched 2.5x over unselected in BOTH positive and negative (like R3 flow-through);
+    # background-subtracted drops it, while unselected-only calls it and still reports pos_vs_neg ~ 0.
+    unsel = {"BINDER": 100, "CARRYOVER": 100, "OTHER": 800}
+    pos = {"BINDER": 500, "CARRYOVER": 250, "OTHER": 250}
+    neg = {"BINDER": 10, "CARRYOVER": 250, "OTHER": 740}
+    bg = by_sequence(compute_enrichment(unsel, pos, neg, criterion="background-subtracted"))
+    unsel_only = by_sequence(compute_enrichment(unsel, pos, neg, criterion="unselected-only"))
+    assert bg["BINDER"]["is_hit"] and not bg["CARRYOVER"]["is_hit"]
+    assert unsel_only["BINDER"]["is_hit"] and unsel_only["CARRYOVER"]["is_hit"]
+    assert not unsel_only["OTHER"]["is_hit"]
+    assert unsel_only["CARRYOVER"]["log2_pos_vs_neg"] == pytest.approx(0.0, abs=0.05)
+
+
+def test_unselected_only_works_without_negative_sample():
+    rows = compute_enrichment(UNSELECTED, POSITIVE, negative=None, criterion="unselected-only")
+    table = by_sequence(rows)
+    assert table["BINDER"]["is_hit"]
+    assert math.isnan(table["BINDER"]["log2_pos_vs_neg"])
+
+
+def test_paper_ratio_criterion_with_and_without_doped(tmp_path):
+    # Without doped, any frequency increase (even 1-read error) is called.
+    r1 = {"BINDER": 40, "WEAK": 100, "OTHER": 860}
+    r2 = {"BINDER": 80, "WEAK": 110, "OTHER": 809, "ERR": 1}
+    doped = {"BINDER": 50, "WEAK": 4, "OTHER": 0}
+
+    undoped_only = by_sequence(compute_enrichment(r1, r2, criterion="paper-ratio"))
+    assert undoped_only["BINDER"]["is_hit"]
+    assert undoped_only["WEAK"]["is_hit"]
+    assert undoped_only["ERR"]["is_hit"]  # raw ratio > 1 with no noise floor
+    assert not undoped_only["OTHER"]["is_hit"]
+
+    combined_rows = compute_enrichment(r1, r2, criterion="paper-ratio", doped=doped)
+    combined = by_sequence(combined_rows)
+    assert combined["BINDER"]["is_hit"]
+    assert not combined["WEAK"]["is_hit"]  # count_doped = 4 < 10
+    assert not combined["ERR"]["is_hit"]
+    assert combined["BINDER"]["count_doped"] == 50
+
+    write_enrichment(combined_rows, tmp_path / "paper.tsv")
+    loaded = by_sequence(read_enrichment(tmp_path / "paper.tsv"))
+    assert loaded["BINDER"]["count_doped"] == 50
+
+
+def test_invalid_criterion_or_missing_negative_raises():
+    with pytest.raises(ValueError):
+        compute_enrichment(UNSELECTED, POSITIVE, negative=None, criterion="background-subtracted")
+    with pytest.raises(ValueError):
+        compute_enrichment(UNSELECTED, POSITIVE, NEGATIVE, criterion="unknown")
+
